@@ -1,0 +1,469 @@
+{
+  "schema_version": "1.0",
+  "program": {
+    "name": "LOANCALC",
+    "copybooks": [
+      "LOAN-RECORD.cpy"
+    ]
+  },
+  "copybooks": [
+    {
+      "name": "LOAN-RECORD",
+      "fields": [
+        {
+          "level": 5,
+          "name": "WS-PRINCIPAL",
+          "picture": "9(9)V99",
+          "data_type": "DECIMAL",
+          "digits": 11,
+          "scale": 2
+        },
+        {
+          "level": 5,
+          "name": "WS-ANNUAL-RATE",
+          "picture": "9(2)V99",
+          "data_type": "DECIMAL",
+          "digits": 4,
+          "scale": 2
+        },
+        {
+          "level": 5,
+          "name": "WS-MONTHS",
+          "picture": "9(3)",
+          "data_type": "INTEGER",
+          "digits": 3,
+          "scale": 0
+        },
+        {
+          "level": 5,
+          "name": "WS-MONTHLY-RATE",
+          "picture": "9V9(8)",
+          "data_type": "DECIMAL",
+          "digits": 9,
+          "scale": 8
+        },
+        {
+          "level": 5,
+          "name": "WS-POWER",
+          "picture": "9V9(12)",
+          "data_type": "DECIMAL",
+          "digits": 13,
+          "scale": 12
+        },
+        {
+          "level": 5,
+          "name": "WS-MONTHLY-PAYMENT",
+          "picture": "9(9)V99",
+          "data_type": "DECIMAL",
+          "digits": 11,
+          "scale": 2
+        }
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "name": "WS-ANNUAL-RATE",
+      "level": 5,
+      "picture": "9(2)V99",
+      "data_type": "DECIMAL",
+      "digits": 4,
+      "scale": 2
+    },
+    {
+      "name": "WS-MONTHLY-PAYMENT",
+      "level": 5,
+      "picture": "9(9)V99",
+      "data_type": "DECIMAL",
+      "digits": 11,
+      "scale": 2
+    },
+    {
+      "name": "WS-MONTHLY-RATE",
+      "level": 5,
+      "picture": "9V9(8)",
+      "data_type": "DECIMAL",
+      "digits": 9,
+      "scale": 8
+    },
+    {
+      "name": "WS-MONTHS",
+      "level": 5,
+      "picture": "9(3)",
+      "data_type": "INTEGER",
+      "digits": 3,
+      "scale": 0
+    },
+    {
+      "name": "WS-POWER",
+      "level": 5,
+      "picture": "9V9(12)",
+      "data_type": "DECIMAL",
+      "digits": 13,
+      "scale": 12
+    },
+    {
+      "name": "WS-PRINCIPAL",
+      "level": 5,
+      "picture": "9(9)V99",
+      "data_type": "DECIMAL",
+      "digits": 11,
+      "scale": 2
+    }
+  ],
+  "data_flow": [
+    {
+      "kind": "DISPLAY",
+      "line": 11,
+      "reads": [],
+      "writes": []
+    },
+    {
+      "kind": "ACCEPT",
+      "line": 12,
+      "reads": [],
+      "writes": [
+        "WS-PRINCIPAL"
+      ]
+    },
+    {
+      "kind": "DISPLAY",
+      "line": 14,
+      "reads": [],
+      "writes": []
+    },
+    {
+      "kind": "ACCEPT",
+      "line": 15,
+      "reads": [],
+      "writes": [
+        "WS-ANNUAL-RATE"
+      ]
+    },
+    {
+      "kind": "DISPLAY",
+      "line": 17,
+      "reads": [],
+      "writes": []
+    },
+    {
+      "kind": "ACCEPT",
+      "line": 18,
+      "reads": [],
+      "writes": [
+        "WS-MONTHS"
+      ]
+    },
+    {
+      "kind": "IF",
+      "line": 20,
+      "reads": [
+        "WS-PRINCIPAL",
+        "WS-MONTHS"
+      ],
+      "writes": []
+    },
+    {
+      "kind": "DISPLAY",
+      "line": 21,
+      "reads": [],
+      "writes": []
+    },
+    {
+      "kind": "STOP",
+      "line": 22,
+      "reads": [],
+      "writes": []
+    },
+    {
+      "kind": "COMPUTE",
+      "line": 25,
+      "reads": [
+        "WS-ANNUAL-RATE"
+      ],
+      "writes": [
+        "WS-MONTHLY-RATE"
+      ]
+    },
+    {
+      "kind": "IF",
+      "line": 28,
+      "reads": [
+        "WS-MONTHLY-RATE"
+      ],
+      "writes": []
+    },
+    {
+      "kind": "COMPUTE",
+      "line": 29,
+      "reads": [
+        "WS-PRINCIPAL",
+        "WS-MONTHS"
+      ],
+      "writes": [
+        "WS-MONTHLY-PAYMENT"
+      ]
+    },
+    {
+      "kind": "COMPUTE",
+      "line": 32,
+      "reads": [
+        "WS-MONTHLY-RATE",
+        "WS-MONTHS"
+      ],
+      "writes": [
+        "WS-POWER"
+      ]
+    },
+    {
+      "kind": "COMPUTE",
+      "line": 35,
+      "reads": [
+        "WS-PRINCIPAL",
+        "WS-MONTHLY-RATE",
+        "WS-POWER"
+      ],
+      "writes": [
+        "WS-MONTHLY-PAYMENT"
+      ]
+    },
+    {
+      "kind": "DISPLAY",
+      "line": 40,
+      "reads": [
+        "WS-MONTHLY-PAYMENT"
+      ],
+      "writes": []
+    },
+    {
+      "kind": "STOP",
+      "line": 43,
+      "reads": [],
+      "writes": []
+    }
+  ],
+  "dependencies": [
+    {
+      "source": "WS-ANNUAL-RATE",
+      "target": "WS-MONTHLY-RATE",
+      "line": 25
+    },
+    {
+      "source": "WS-PRINCIPAL",
+      "target": "WS-MONTHLY-PAYMENT",
+      "line": 29
+    },
+    {
+      "source": "WS-MONTHS",
+      "target": "WS-MONTHLY-PAYMENT",
+      "line": 29
+    },
+    {
+      "source": "WS-MONTHLY-RATE",
+      "target": "WS-POWER",
+      "line": 32
+    },
+    {
+      "source": "WS-MONTHS",
+      "target": "WS-POWER",
+      "line": 32
+    },
+    {
+      "source": "WS-PRINCIPAL",
+      "target": "WS-MONTHLY-PAYMENT",
+      "line": 35
+    },
+    {
+      "source": "WS-MONTHLY-RATE",
+      "target": "WS-MONTHLY-PAYMENT",
+      "line": 35
+    },
+    {
+      "source": "WS-POWER",
+      "target": "WS-MONTHLY-PAYMENT",
+      "line": 35
+    }
+  ],
+  "control_flow": [
+    {
+      "kind": "DISPLAY",
+      "line": 11,
+      "operands": [
+        "\"ENTER PRINCIPAL:\""
+      ],
+      "then_branch": [],
+      "else_branch": []
+    },
+    {
+      "kind": "ACCEPT",
+      "line": 12,
+      "operands": [
+        "WS-PRINCIPAL"
+      ],
+      "then_branch": [],
+      "else_branch": []
+    },
+    {
+      "kind": "DISPLAY",
+      "line": 14,
+      "operands": [
+        "\"ENTER ANNUAL INTEREST RATE:\""
+      ],
+      "then_branch": [],
+      "else_branch": []
+    },
+    {
+      "kind": "ACCEPT",
+      "line": 15,
+      "operands": [
+        "WS-ANNUAL-RATE"
+      ],
+      "then_branch": [],
+      "else_branch": []
+    },
+    {
+      "kind": "DISPLAY",
+      "line": 17,
+      "operands": [
+        "\"ENTER LOAN DURATION IN MONTHS:\""
+      ],
+      "then_branch": [],
+      "else_branch": []
+    },
+    {
+      "kind": "ACCEPT",
+      "line": 18,
+      "operands": [
+        "WS-MONTHS"
+      ],
+      "then_branch": [],
+      "else_branch": []
+    },
+    {
+      "kind": "IF",
+      "line": 20,
+      "operands": [
+        "WS-PRINCIPAL",
+        "<=",
+        "0",
+        "OR",
+        "WS-MONTHS",
+        "<=",
+        "0"
+      ],
+      "then_branch": [
+        {
+          "kind": "DISPLAY",
+          "line": 21,
+          "operands": [
+            "\"ERROR: INVALID LOAN PARAMETERS\""
+          ],
+          "then_branch": [],
+          "else_branch": []
+        },
+        {
+          "kind": "STOP",
+          "line": 22,
+          "operands": [],
+          "then_branch": [],
+          "else_branch": []
+        }
+      ],
+      "else_branch": []
+    },
+    {
+      "kind": "COMPUTE",
+      "line": 25,
+      "operands": [
+        "WS-MONTHLY-RATE",
+        "=",
+        "WS-ANNUAL-RATE",
+        "/",
+        "1200"
+      ],
+      "then_branch": [],
+      "else_branch": []
+    },
+    {
+      "kind": "IF",
+      "line": 28,
+      "operands": [
+        "WS-MONTHLY-RATE",
+        "=",
+        "0"
+      ],
+      "then_branch": [
+        {
+          "kind": "COMPUTE",
+          "line": 29,
+          "operands": [
+            "WS-MONTHLY-PAYMENT",
+            "=",
+            "WS-PRINCIPAL",
+            "/",
+            "WS-MONTHS"
+          ],
+          "then_branch": [],
+          "else_branch": []
+        }
+      ],
+      "else_branch": [
+        {
+          "kind": "COMPUTE",
+          "line": 32,
+          "operands": [
+            "WS-POWER",
+            "=",
+            "(",
+            "1",
+            "+",
+            "WS-MONTHLY-RATE",
+            ")",
+            "**",
+            "WS-MONTHS"
+          ],
+          "then_branch": [],
+          "else_branch": []
+        },
+        {
+          "kind": "COMPUTE",
+          "line": 35,
+          "operands": [
+            "WS-MONTHLY-PAYMENT",
+            "=",
+            "WS-PRINCIPAL",
+            "*",
+            "WS-MONTHLY-RATE",
+            "*",
+            "WS-POWER",
+            "/",
+            "(",
+            "WS-POWER",
+            "-",
+            "1",
+            ")"
+          ],
+          "then_branch": [],
+          "else_branch": []
+        }
+      ]
+    },
+    {
+      "kind": "DISPLAY",
+      "line": 40,
+      "operands": [
+        "\"MONTHLY PAYMENT:\"",
+        "WS-MONTHLY-PAYMENT"
+      ],
+      "then_branch": [],
+      "else_branch": []
+    },
+    {
+      "kind": "STOP",
+      "line": 43,
+      "operands": [],
+      "then_branch": [],
+      "else_branch": []
+    }
+  ]
+}

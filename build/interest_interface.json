@@ -1,0 +1,390 @@
+{
+  "schema_version": "1.0",
+  "program": {
+    "name": "SIMPLEINT",
+    "copybooks": []
+  },
+  "copybooks": [],
+  "symbols": [
+    {
+      "name": "WS-ANNUAL-RATE",
+      "level": 1,
+      "picture": "9(2)V99",
+      "data_type": "DECIMAL",
+      "digits": 4,
+      "scale": 2
+    },
+    {
+      "name": "WS-INTEREST",
+      "level": 1,
+      "picture": "9(9)V99",
+      "data_type": "DECIMAL",
+      "digits": 11,
+      "scale": 2
+    },
+    {
+      "name": "WS-PRINCIPAL",
+      "level": 1,
+      "picture": "9(9)V99",
+      "data_type": "DECIMAL",
+      "digits": 11,
+      "scale": 2
+    },
+    {
+      "name": "WS-TOTAL-AMOUNT",
+      "level": 1,
+      "picture": "9(9)V99",
+      "data_type": "DECIMAL",
+      "digits": 11,
+      "scale": 2
+    },
+    {
+      "name": "WS-YEARS",
+      "level": 1,
+      "picture": "9(3)",
+      "data_type": "INTEGER",
+      "digits": 3,
+      "scale": 0
+    }
+  ],
+  "data_flow": [
+    {
+      "kind": "DISPLAY",
+      "line": 16,
+      "reads": [],
+      "writes": [],
+      "operands": [
+        "\"ENTER PRINCIPAL:\""
+      ]
+    },
+    {
+      "kind": "ACCEPT",
+      "line": 17,
+      "reads": [],
+      "writes": [
+        "WS-PRINCIPAL"
+      ],
+      "operands": [
+        "WS-PRINCIPAL"
+      ]
+    },
+    {
+      "kind": "DISPLAY",
+      "line": 19,
+      "reads": [],
+      "writes": [],
+      "operands": [
+        "\"ENTER ANNUAL INTEREST RATE:\""
+      ]
+    },
+    {
+      "kind": "ACCEPT",
+      "line": 20,
+      "reads": [],
+      "writes": [
+        "WS-ANNUAL-RATE"
+      ],
+      "operands": [
+        "WS-ANNUAL-RATE"
+      ]
+    },
+    {
+      "kind": "DISPLAY",
+      "line": 22,
+      "reads": [],
+      "writes": [],
+      "operands": [
+        "\"ENTER DURATION IN YEARS:\""
+      ]
+    },
+    {
+      "kind": "ACCEPT",
+      "line": 23,
+      "reads": [],
+      "writes": [
+        "WS-YEARS"
+      ],
+      "operands": [
+        "WS-YEARS"
+      ]
+    },
+    {
+      "kind": "IF",
+      "line": 25,
+      "reads": [
+        "WS-PRINCIPAL",
+        "WS-YEARS"
+      ],
+      "writes": [],
+      "operands": [
+        "WS-PRINCIPAL",
+        "<=",
+        "0",
+        "OR",
+        "WS-YEARS",
+        "<=",
+        "0"
+      ]
+    },
+    {
+      "kind": "DISPLAY",
+      "line": 26,
+      "reads": [],
+      "writes": [],
+      "operands": [
+        "\"ERROR: INVALID PARAMETERS\""
+      ]
+    },
+    {
+      "kind": "STOP",
+      "line": 27,
+      "reads": [],
+      "writes": [],
+      "operands": []
+    },
+    {
+      "kind": "COMPUTE",
+      "line": 30,
+      "reads": [
+        "WS-PRINCIPAL",
+        "WS-ANNUAL-RATE",
+        "WS-YEARS"
+      ],
+      "writes": [
+        "WS-INTEREST"
+      ],
+      "operands": [
+        "WS-INTEREST",
+        "=",
+        "WS-PRINCIPAL",
+        "*",
+        "WS-ANNUAL-RATE",
+        "*",
+        "WS-YEARS",
+        "/",
+        "100"
+      ]
+    },
+    {
+      "kind": "COMPUTE",
+      "line": 34,
+      "reads": [
+        "WS-PRINCIPAL",
+        "WS-INTEREST"
+      ],
+      "writes": [
+        "WS-TOTAL-AMOUNT"
+      ],
+      "operands": [
+        "WS-TOTAL-AMOUNT",
+        "=",
+        "WS-PRINCIPAL",
+        "+",
+        "WS-INTEREST"
+      ]
+    },
+    {
+      "kind": "DISPLAY",
+      "line": 37,
+      "reads": [
+        "WS-INTEREST"
+      ],
+      "writes": [],
+      "operands": [
+        "\"INTEREST AMOUNT:\"",
+        "WS-INTEREST"
+      ]
+    },
+    {
+      "kind": "DISPLAY",
+      "line": 40,
+      "reads": [
+        "WS-TOTAL-AMOUNT"
+      ],
+      "writes": [],
+      "operands": [
+        "\"TOTAL AMOUNT:\"",
+        "WS-TOTAL-AMOUNT"
+      ]
+    },
+    {
+      "kind": "STOP",
+      "line": 43,
+      "reads": [],
+      "writes": [],
+      "operands": []
+    }
+  ],
+  "dependencies": [
+    {
+      "source": "WS-PRINCIPAL",
+      "target": "WS-INTEREST",
+      "line": 30
+    },
+    {
+      "source": "WS-ANNUAL-RATE",
+      "target": "WS-INTEREST",
+      "line": 30
+    },
+    {
+      "source": "WS-YEARS",
+      "target": "WS-INTEREST",
+      "line": 30
+    },
+    {
+      "source": "WS-PRINCIPAL",
+      "target": "WS-TOTAL-AMOUNT",
+      "line": 34
+    },
+    {
+      "source": "WS-INTEREST",
+      "target": "WS-TOTAL-AMOUNT",
+      "line": 34
+    }
+  ],
+  "control_flow": [
+    {
+      "kind": "DISPLAY",
+      "line": 16,
+      "operands": [
+        "\"ENTER PRINCIPAL:\""
+      ],
+      "then_branch": [],
+      "else_branch": []
+    },
+    {
+      "kind": "ACCEPT",
+      "line": 17,
+      "operands": [
+        "WS-PRINCIPAL"
+      ],
+      "then_branch": [],
+      "else_branch": []
+    },
+    {
+      "kind": "DISPLAY",
+      "line": 19,
+      "operands": [
+        "\"ENTER ANNUAL INTEREST RATE:\""
+      ],
+      "then_branch": [],
+      "else_branch": []
+    },
+    {
+      "kind": "ACCEPT",
+      "line": 20,
+      "operands": [
+        "WS-ANNUAL-RATE"
+      ],
+      "then_branch": [],
+      "else_branch": []
+    },
+    {
+      "kind": "DISPLAY",
+      "line": 22,
+      "operands": [
+        "\"ENTER DURATION IN YEARS:\""
+      ],
+      "then_branch": [],
+      "else_branch": []
+    },
+    {
+      "kind": "ACCEPT",
+      "line": 23,
+      "operands": [
+        "WS-YEARS"
+      ],
+      "then_branch": [],
+      "else_branch": []
+    },
+    {
+      "kind": "IF",
+      "line": 25,
+      "operands": [
+        "WS-PRINCIPAL",
+        "<=",
+        "0",
+        "OR",
+        "WS-YEARS",
+        "<=",
+        "0"
+      ],
+      "then_branch": [
+        {
+          "kind": "DISPLAY",
+          "line": 26,
+          "operands": [
+            "\"ERROR: INVALID PARAMETERS\""
+          ],
+          "then_branch": [],
+          "else_branch": []
+        },
+        {
+          "kind": "STOP",
+          "line": 27,
+          "operands": [],
+          "then_branch": [],
+          "else_branch": []
+        }
+      ],
+      "else_branch": []
+    },
+    {
+      "kind": "COMPUTE",
+      "line": 30,
+      "operands": [
+        "WS-INTEREST",
+        "=",
+        "WS-PRINCIPAL",
+        "*",
+        "WS-ANNUAL-RATE",
+        "*",
+        "WS-YEARS",
+        "/",
+        "100"
+      ],
+      "then_branch": [],
+      "else_branch": []
+    },
+    {
+      "kind": "COMPUTE",
+      "line": 34,
+      "operands": [
+        "WS-TOTAL-AMOUNT",
+        "=",
+        "WS-PRINCIPAL",
+        "+",
+        "WS-INTEREST"
+      ],
+      "then_branch": [],
+      "else_branch": []
+    },
+    {
+      "kind": "DISPLAY",
+      "line": 37,
+      "operands": [
+        "\"INTEREST AMOUNT:\"",
+        "WS-INTEREST"
+      ],
+      "then_branch": [],
+      "else_branch": []
+    },
+    {
+      "kind": "DISPLAY",
+      "line": 40,
+      "operands": [
+        "\"TOTAL AMOUNT:\"",
+        "WS-TOTAL-AMOUNT"
+      ],
+      "then_branch": [],
+      "else_branch": []
+    },
+    {
+      "kind": "STOP",
+      "line": 43,
+      "operands": [],
+      "then_branch": [],
+      "else_branch": []
+    }
+  ]
+}

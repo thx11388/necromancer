@@ -1,0 +1,43 @@
+
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. SIMPLEINT.
+
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+
+       01 WS-PRINCIPAL       PIC 9(9)V99.
+       01 WS-ANNUAL-RATE     PIC 9(2)V99.
+       01 WS-YEARS           PIC 9(3).
+       01 WS-INTEREST        PIC 9(9)V99.
+       01 WS-TOTAL-AMOUNT    PIC 9(9)V99.
+
+       PROCEDURE DIVISION.
+
+           DISPLAY "ENTER PRINCIPAL:"
+           ACCEPT WS-PRINCIPAL
+
+           DISPLAY "ENTER ANNUAL INTEREST RATE:"
+           ACCEPT WS-ANNUAL-RATE
+
+           DISPLAY "ENTER DURATION IN YEARS:"
+           ACCEPT WS-YEARS
+
+           IF WS-PRINCIPAL <= 0 OR WS-YEARS <= 0
+               DISPLAY "ERROR: INVALID PARAMETERS"
+               STOP RUN
+           END-IF
+
+           COMPUTE WS-INTEREST =
+               WS-PRINCIPAL * WS-ANNUAL-RATE
+               * WS-YEARS / 100
+
+           COMPUTE WS-TOTAL-AMOUNT =
+               WS-PRINCIPAL + WS-INTEREST
+
+           DISPLAY "INTEREST AMOUNT:"
+                   WS-INTEREST
+
+           DISPLAY "TOTAL AMOUNT:"
+                   WS-TOTAL-AMOUNT
+
+           STOP RUN.
