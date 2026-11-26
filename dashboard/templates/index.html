@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1020">
+    <title>Necromancer | Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/css/style.css') }}">
+    <script src="{{ url_for('static', path='/js/dashboard.js') }}" defer></script>
+</head>
+
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <a class="brand" href="/">
+                <span class="brand-icon">N</span>
+                <span>NECROMANCER</span>
+            </a>
+
+            <div class="sidebar-label">WORKSPACE</div>
+
+            <nav>
+                <a class="nav-link active" href="/">
+                    <span>▦</span> Overview
+                </a>
+                <a class="nav-link" href="#programs">
+                    <span>⌘</span> COBOL Programs
+                </a>
+                <a class="nav-link" href="#analysis">
+                    <span>◇</span> Analysis
+                </a>
+                <a class="nav-link" href="#tools">
+                    <span>⚙</span> MCP Tools
+                </a>
+                <a class="nav-link disabled" href="#" aria-disabled="true">
+                    <span>✧</span> AI Agent
+                    <small>SOON</small>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <span class="status-dot"></span>
+                Local development
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <div class="eyebrow">WORKSPACE / OVERVIEW</div>
+                    <h1>Dashboard</h1>
+                </div>
+                <div class="topbar-right">
+                    <span class="environment">DEVELOPMENT</span>
+                    <span class="avatar">N</span>
+                </div>
+            </header>
+
+            <section class="welcome">
+                <div>
+                    <div class="eyebrow">LEGACY LOGIC. NEW POSSIBILITIES.</div>
+                    <h2>Welcome to Necromancer.</h2>
+                    <p>
+                        Analyze COBOL systems and expose legacy business
+                        operations through the Model Context Protocol.
+                    </p>
+                </div>
+                <div class="welcome-symbol" aria-hidden="true">N</div>
+            </section>
+
+            <section class="metrics" aria-label="Project metrics">
+                <article class="metric-card">
+                    <div class="metric-heading">COBOL PROGRAMS</div>
+                    <div class="metric-value">{{ program_count }}</div>
+                    <div class="metric-note">Configured programs</div>
+                </article>
+
+                <article class="metric-card">
+                    <div class="metric-heading">MCP TOOLS</div>
+                    <div class="metric-value">{{ tool_count }}</div>
+                    <div class="metric-note">Configured tool definitions</div>
+                </article>
+
+                <article class="metric-card">
+                    <div class="metric-heading">READY PROGRAMS</div>
+                    <div class="metric-value">{{ ready_count }}</div>
+                    <div class="metric-note">Interface and executable available</div>
+                </article>
+
+                <article class="metric-card">
+                    <div class="metric-heading">PROJECT STATUS</div>
+                    <div class="metric-status">{{ project_status }}</div>
+                    <div class="metric-note">Local configuration check</div>
+                </article>
+            </section>
+
+            <section class="panel" id="programs">
+                <div class="panel-heading">
+                    <div>
+                        <div class="eyebrow">CONFIGURATION</div>
+                        <h2>COBOL Programs</h2>
+                    </div>
+                    <span class="count-pill">{{ program_count }} configured</span>
+                </div>
+
+                <div class="program-list">
+                    {% for program in programs %}
+                    <article class="program-card">
+                        <div class="program-icon">&lt;/&gt;</div>
+
+                        <div class="program-info">
+                            <h3>{{ program.name }}</h3>
+                            <p>{{ program.description }}</p>
+
+                            <div class="checks">
+                                <span class="{{ 'check-ok' if program.interface_ready else 'check-fail' }}">
+                                    {{ '●' if program.interface_ready else '○' }}
+                                    Interface
+                                </span>
+                                <span class="{{ 'check-ok' if program.executable_ready else 'check-fail' }}">
+                                    {{ '●' if program.executable_ready else '○' }}
+                                    Executable
+                                </span>
+                            </div>
+                        </div>
+
+                        <span class="program-status {{ 'ready' if program.ready else 'missing' }}">
+                            {{ 'READY' if program.ready else 'NOT READY' }}
+                        </span>
+                    </article>
+                    {% else %}
+                    <p class="empty-state">No programs are configured yet.</p>
+                    {% endfor %}
+                </div>
+            </section>
+
+            <section class="lower-grid">
+                <article class="panel" id="analysis">
+                    <div class="eyebrow">ANALYSIS ENGINE</div>
+                    <h2>COBOL Analysis</h2>
+                    <p class="panel-description">
+                        The parser and analysis modules are available in the
+                        current backend.
+                    </p>
+                    <span class="feature-label">CORE ENGINE IMPLEMENTED</span>
+                </article>
+
+                <article class="panel" id="tools">
+                    <div class="eyebrow">MODEL CONTEXT PROTOCOL</div>
+                    <h2>Tool Integration</h2>
+                    <p class="panel-description">
+                        Configured COBOL operations are exposed through the
+                        independent MCP server.
+                    </p>
+                    <span class="feature-label">MCP SERVER IMPLEMENTED</span>
+                </article>
+            </section>
+
+            <footer>
+                NECROMANCER <span>·</span> COBOL TO MCP BRIDGE
+                <span class="footer-right">WEEK 4 · DASHBOARD</span>
+            </footer>
+        </main>
+    </div>
+</body>
+</html>
