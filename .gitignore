@@ -27,3 +27,6 @@ Thumbs.db
 # Additional generated artifacts
 *.bak
 examples/interest_system/simple_interest
+
+# User-submitted source files (never commit uploads)
+uploads/

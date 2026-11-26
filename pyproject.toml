@@ -3,13 +3,15 @@ name = "necromancer"
 version = "0.1.0"
 description = "A safe COBOL-to-MCP bridge for legacy business systems"
 requires-python = ">=3.12"
+
+
 dependencies = [
     "mcp[cli]>=2.3.0",
     "fastapi>=0.115.0",
     "uvicorn>=0.30.0",
     "Jinja2>=3.1.0",
+    "python-multipart>=0.0.9",
 ]
-
 [project.optional-dependencies]
 dev = [
     "pytest>=8.0.0",

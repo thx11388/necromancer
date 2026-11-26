@@ -25,6 +25,10 @@
                 </a>
                 <a class="nav-link" href="#programs">
                     <span>⌘</span> COBOL Programs
+
+                <a class="nav-link" href="#uploads">
+                    <span>↑</span> Source Uploads
+                </a>
                 </a>
                 <a class="nav-link" href="#analysis">
                     <span>◇</span> Analysis
@@ -132,6 +136,74 @@
                     <p class="empty-state">No programs are configured yet.</p>
                     {% endfor %}
                 </div>
+            </section>
+
+
+
+
+
+            <section class="panel upload-panel" id="uploads">
+                <div class="panel-heading">
+                    <div>
+                        <div class="eyebrow">SOURCE MANAGEMENT</div>
+                        <h2>Upload COBOL Source</h2>
+                    </div>
+                    <span class="count-pill" id="upload-count">0 uploaded</span>
+                </div>
+
+                <p class="panel-description">
+                    Upload COBOL programs and copybooks for analysis.
+                    Accepted formats: .cbl, .cob and .cpy. Maximum size: 1 MB.
+                </p>
+
+                <form id="upload-form">
+                    <label class="upload-dropzone" id="upload-dropzone" for="source-file">
+                        <span class="upload-icon" aria-hidden="true">↑</span>
+                        <strong>Choose a source file or drag it here</strong>
+                        <span>COBOL source and copybooks · Maximum 1 MB</span>
+                        <span class="selected-file" id="selected-file">
+                            No file selected
+                        </span>
+                    </label>
+
+                    <input
+                        type="file"
+                        id="source-file"
+                        name="file"
+                        accept=".cbl,.cob,.cpy"
+                        hidden
+                    >
+
+                    <div class="upload-actions">
+                        <button type="submit" id="upload-button" disabled>
+                            Upload Source
+                        </button>
+                        <span
+                            class="upload-message"
+                            id="upload-message"
+                            role="status"
+                            aria-live="polite"
+                        ></span>
+                    </div>
+               </form>
+
+               <div class="upload-history">
+                    <div class="history-heading">
+                        <h3>Upload History</h3>
+                       <button type="button" id="refresh-uploads" class="refresh-button">
+                            Refresh
+                        </button>
+                    </div>
+
+                    <div id="upload-list" class="upload-list">
+                       <p class="empty-state">Loading uploaded files...</p>
+                    </div>
+               </div>
+
+               <p class="upload-safety-note">
+                   Uploaded files are stored as source only. They are never
+                   automatically compiled or executed.
+               </p>
             </section>
 
             <section class="lower-grid">

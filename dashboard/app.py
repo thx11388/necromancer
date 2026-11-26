@@ -1,11 +1,17 @@
 """Necromancer web dashboard."""
 
-import json
 from pathlib import Path
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, File, HTTPException, Request, UploadFile
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
+from dashboard.upload_service import (
+    MAX_UPLOAD_SIZE,
+    UPLOAD_DIR,
+    UploadValidationError,
+    list_source_files,
+    store_source_file,
+)
 
 from server.config import PROGRAM_CONFIGS
 
@@ -80,6 +86,75 @@ async def dashboard_status():
     """Return dashboard status as JSON."""
 
     return get_dashboard_data()
+
+
+@app.post("/api/uploads", status_code=201)
+async def upload_source(file: UploadFile = File(...)):
+    """Validate and store an uploaded COBOL source file.
+
+    Uploaded files are stored as source only. They are never compiled
+    or executed by this endpoint.
+    """
+
+    if not file.filename:
+        raise HTTPException(
+            status_code=400,
+            detail="A filename is required.",
+        )
+
+    chunks = []
+    total_size = 0
+
+    try:
+        while True:
+            chunk = await file.read(64 * 1024)
+
+            if not chunk:
+                break
+
+            total_size += len(chunk)
+
+            if total_size > MAX_UPLOAD_SIZE:
+                raise HTTPException(
+                    status_code=413,
+                    detail="File exceeds the 1 MB size limit.",
+                )
+
+            chunks.append(chunk)
+
+        content = b"".join(chunks)
+
+        result = store_source_file(
+            filename=file.filename,
+            content=content,
+            upload_dir=UPLOAD_DIR,
+        )
+
+        return {
+            "message": "Source file uploaded successfully.",
+            "upload": result,
+            "execution": "not_performed",
+        }
+
+    except UploadValidationError as exc:
+        raise HTTPException(
+            status_code=400,
+            detail=str(exc),
+        ) from exc
+
+    finally:
+        await file.close()
+
+@app.get("/api/uploads")
+async def get_uploads():
+    """Return metadata for previously uploaded source files."""
+
+    uploads = list_source_files(upload_dir=UPLOAD_DIR)
+
+    return {
+        "uploads": uploads,
+        "count": len(uploads),
+    }
 
 
 @app.get("/healthz")
