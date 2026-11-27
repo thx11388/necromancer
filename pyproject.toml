@@ -29,5 +29,7 @@ include = [
     "generator*",
     "runtime*",
     "server*",
+    "agent*",
 ]
+
 namespaces = false
