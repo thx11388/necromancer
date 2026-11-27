@@ -249,17 +249,75 @@
                 </div>
             </section>
 
+
             <section class="lower-grid">
                 <article class="panel" id="tools">
                     <div class="eyebrow">MODEL CONTEXT PROTOCOL</div>
-                    <h2>Tool Integration</h2>
+                    <h2>MCP Tool Generation</h2>
+
                     <p class="panel-description">
-                        Configured COBOL operations are exposed through the
-                        independent MCP server.
+                        Generate an MCP tool specification from an analyzed COBOL
+                        program. Uploaded source is analyzed statically and is never
+                        compiled or executed.
                     </p>
-                    <span class="feature-label">MCP SERVER IMPLEMENTED</span>
+
+                    <form id="generation-form" class="generation-form">
+                        <div class="form-group">
+                            <label for="tool-name">Tool name</label>
+                            <input
+                                id="tool-name"
+                                name="tool_name"
+                                type="text"
+                                placeholder="generated_loancalc"
+                                pattern="[a-z][a-z0-9_]*"
+                                maxlength="100"
+                                required
+                                disabled
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="tool-description">Tool description</label>
+                            <textarea
+                                id="tool-description"
+                                name="description"
+                                rows="3"
+                                maxlength="500"
+                                placeholder="Describe what this tool does..."
+                                required
+                                disabled
+                            ></textarea>
+                        </div>
+
+                        <button
+                            id="generate-tool-button"
+                            class="analyze-button"
+                            type="submit"
+                            disabled
+                        >
+                            Generate MCP Specification
+                         </button>
+                    </form>
+
+                    <p id="generation-status" class="generation-status" aria-live="polite">
+                        Analyze a COBOL program first to enable generation.
+                    </p>
+
+                    <div id="generation-results" hidden>
+                        <div class="generation-result-heading">
+                            <h3>Generated Tool Specification</h3>
+                            <span class="feature-label">NOT REGISTERED</span>
+                        </div>
+                        <pre id="generation-output" class="generation-output"></pre>
+                    </div>
+
+                    <p class="generation-safety">
+                        Safety: specification generation only. No source execution
+                        and no automatic MCP server registration.
+                    </p>
                 </article>
             </section>
+
 
             <footer>
                 NECROMANCER <span>·</span> COBOL TO MCP BRIDGE

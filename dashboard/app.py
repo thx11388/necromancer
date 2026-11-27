@@ -3,8 +3,13 @@
 from pathlib import Path
 
 from fastapi import FastAPI, File, HTTPException, Request, UploadFile
+from pydantic import BaseModel
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
+from dashboard.generation_service import (
+    ToolGenerationError,
+    generate_uploaded_tool_specification,
+)
 from dashboard.analysis_service import (
     AnalysisServiceError,
     analyze_uploaded_program,
@@ -176,6 +181,37 @@ async def analyze_upload(upload_id: str):
             status_code=status_code,
             detail=str(exc),
         ) from exc
+
+
+class ToolGenerationRequest(BaseModel):
+    """Request fields for MCP tool specification generation."""
+
+    tool_name: str
+    description: str
+
+
+@app.post("/api/generation/{upload_id}")
+async def generate_tool(upload_id: str, payload: ToolGenerationRequest):
+    """Generate an MCP specification without executing uploaded source."""
+
+    try:
+        return generate_uploaded_tool_specification(
+            upload_id=upload_id,
+            tool_name=payload.tool_name,
+            description=payload.description,
+            upload_dir=UPLOAD_DIR,
+        )
+    except ToolGenerationError as exc:
+        status_code = (
+            404
+            if str(exc) == "Uploaded source was not found."
+            else 400
+        )
+        raise HTTPException(
+            status_code=status_code,
+            detail=str(exc),
+        ) from exc
+
 
 
 @app.get("/healthz")

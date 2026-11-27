@@ -17,6 +17,16 @@ const analysisStatus = document.querySelector("#analysis-status");
 const analysisMessage = document.querySelector("#analysis-message");
 const analysisResults = document.querySelector("#analysis-results");
 
+const generationForm = document.querySelector("#generation-form");
+const toolNameInput = document.querySelector("#tool-name");
+const toolDescriptionInput = document.querySelector("#tool-description");
+const generateToolButton = document.querySelector("#generate-tool-button");
+const generationStatus = document.querySelector("#generation-status");
+const generationResults = document.querySelector("#generation-results");
+const generationOutput = document.querySelector("#generation-output");
+
+let currentAnalyzedUploadId = null;
+
 function element(tag, className, text) {
     const node = document.createElement(tag);
 
@@ -257,6 +267,29 @@ function renderAnalysis(payload) {
     const analysis = payload.analysis;
     const program = analysis.program || {};
 
+    currentAnalyzedUploadId = payload.upload?.upload_id || null;
+
+    if (currentAnalyzedUploadId && generationForm) {
+        const normalizedName = String(program.name || "program")
+            .toLowerCase()
+            .replace(/[^a-z0-9_]+/g, "_")
+            .replace(/^_+|_+$/g, "") || "program";
+
+        toolNameInput.value = `generated_${normalizedName}`;
+        toolDescriptionInput.value =
+            `Generated tool for COBOL program ${program.name || "program"}.`;
+
+        toolNameInput.disabled = false;
+        toolDescriptionInput.disabled = false;
+        generateToolButton.disabled = false;
+
+        generationStatus.textContent =
+            `Ready to generate a specification for ${program.name || "program"}.`;
+
+        generationResults.hidden = true;
+        generationOutput.textContent = "";
+    }
+
     renderOverview(program, analysis);
     renderCopybooks(safeArray(analysis.copybooks));
     renderSymbols(safeArray(analysis.symbols));
@@ -273,6 +306,16 @@ function renderAnalysis(payload) {
 }
 
 async function analyzeUpload(uploadId, button) {
+    currentAnalyzedUploadId = null;
+
+    if (generationForm) {
+        toolNameInput.disabled = true;
+        toolDescriptionInput.disabled = true;
+        generateToolButton.disabled = true;
+        generationResults.hidden = true;
+        generationStatus.textContent = "Waiting for analysis to complete...";
+    }
+
     button.disabled = true;
     button.textContent = "Analyzing...";
 
@@ -299,6 +342,65 @@ async function analyzeUpload(uploadId, button) {
         button.disabled = false;
         button.textContent = "Analyze";
     }
+}
+
+if (
+    generationForm && toolNameInput && toolDescriptionInput &&
+    generateToolButton && generationStatus &&
+    generationResults && generationOutput
+) {
+    generationForm.addEventListener("submit", async event => {
+        event.preventDefault();
+
+        if (!currentAnalyzedUploadId) {
+            generationStatus.textContent =
+                "Analyze a COBOL program before generating a specification.";
+            return;
+        }
+
+        generateToolButton.disabled = true;
+        generateToolButton.textContent = "Generating...";
+        generationResults.hidden = true;
+        generationStatus.textContent = "Generating MCP tool specification...";
+
+        try {
+            const response = await fetch(
+                `/api/generation/${encodeURIComponent(currentAnalyzedUploadId)}`,
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({
+                        tool_name: toolNameInput.value.trim(),
+                        description: toolDescriptionInput.value.trim(),
+                    }),
+                }
+            );
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(result.detail || "Tool generation failed.");
+            }
+
+            generationOutput.textContent = JSON.stringify(
+                result.specification,
+                null,
+                2
+            );
+
+            generationResults.hidden = false;
+            generationStatus.textContent =
+                "MCP tool specification generated successfully. It has not been registered or executed.";
+        } catch (error) {
+            generationStatus.textContent = error.message;
+            generationStatus.classList.add("error");
+        } finally {
+            generateToolButton.disabled = !currentAnalyzedUploadId;
+            generateToolButton.textContent = "Generate MCP Specification";
+        }
+    });
 }
 
 if (
