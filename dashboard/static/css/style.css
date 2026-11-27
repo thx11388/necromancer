@@ -602,3 +602,229 @@ footer span {
         margin-top: 2px;
     }
 }
+
+/* Week 4 Day 3 — Static analysis results */
+
+.analysis-panel {
+    margin-top: 24px;
+    min-width: 0;
+}
+
+.analysis-panel .panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+#analysis-status {
+    flex-shrink: 0;
+}
+
+#analysis-message.error {
+    color: #dc6464;
+}
+
+.analysis-overview {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.analysis-metric {
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid var(--border-color, #2b3445);
+    border-radius: 10px;
+    background: var(--surface-secondary, rgba(255, 255, 255, 0.025));
+}
+
+.analysis-metric-label {
+    display: block;
+    margin-bottom: 9px;
+    color: var(--text-muted, #929bad);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+.analysis-metric-value {
+    display: block;
+    overflow-wrap: anywhere;
+    color: var(--text-primary, #f0f2f6);
+    font-size: 1.25rem;
+}
+
+.analysis-program-copybooks {
+    grid-column: 1 / -1;
+    margin: 4px 0 0;
+    color: var(--text-muted, #929bad);
+    font-size: 0.85rem;
+    overflow-wrap: anywhere;
+}
+
+.analysis-section {
+    min-width: 0;
+    margin-top: 30px;
+}
+
+.analysis-section h3 {
+    margin: 0 0 14px;
+    font-size: 1rem;
+    font-weight: 650;
+}
+
+.analysis-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border-color, #2b3445);
+    border-radius: 9px;
+}
+
+.analysis-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.83rem;
+    text-align: left;
+}
+
+.analysis-table th,
+.analysis-table td {
+    padding: 11px 13px;
+    border-bottom: 1px solid var(--border-color, #2b3445);
+    white-space: nowrap;
+}
+
+.analysis-table th {
+    background: var(--surface-secondary, rgba(255, 255, 255, 0.035));
+    color: var(--text-muted, #929bad);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.045em;
+    text-transform: uppercase;
+}
+
+.analysis-table td {
+    color: var(--text-primary, #e5e8ef);
+}
+
+.analysis-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.analysis-table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.analysis-copybook {
+    margin-bottom: 18px;
+}
+
+.analysis-copybook h4 {
+    margin: 0 0 5px;
+    font-size: 0.9rem;
+}
+
+.analysis-muted {
+    color: var(--text-muted, #929bad);
+    font-size: 0.78rem;
+}
+
+.empty-state {
+    padding: 14px;
+    color: var(--text-muted, #929bad);
+    font-size: 0.85rem;
+}
+
+.upload-item-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.analyze-button {
+    padding: 7px 12px;
+    border: 1px solid var(--accent, #7774ee);
+    border-radius: 7px;
+    background: transparent;
+    color: var(--text-primary, #f0f2f6);
+    font: inherit;
+    font-size: 0.78rem;
+    font-weight: 650;
+    cursor: pointer;
+    transition: background 0.15s ease, opacity 0.15s ease;
+}
+
+.analyze-button:hover:not(:disabled) {
+    background: rgba(119, 116, 238, 0.14);
+}
+
+.analyze-button:disabled {
+    cursor: wait;
+    opacity: 0.55;
+}
+
+.copybook-label {
+    color: var(--text-muted, #929bad);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+}
+
+.control-flow-node {
+    margin-top: 9px;
+    padding: 11px 13px;
+    border: 1px solid var(--border-color, #2b3445);
+    border-radius: 8px;
+    background: var(--surface-secondary, rgba(255, 255, 255, 0.025));
+    overflow-wrap: anywhere;
+}
+
+.control-flow-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.control-flow-heading strong {
+    font-size: 0.84rem;
+}
+
+.control-flow-detail {
+    margin: 7px 0 0;
+    color: var(--text-muted, #929bad);
+    font-size: 0.78rem;
+}
+
+.branch-label {
+    display: inline-block;
+    margin: 10px 0 0;
+    color: var(--text-muted, #929bad);
+    font-size: 0.68rem;
+    font-weight: 750;
+    letter-spacing: 0.08em;
+}
+
+@media (max-width: 650px) {
+    .analysis-panel .panel-heading {
+        align-items: flex-start;
+    }
+
+    .analysis-overview {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .upload-item-actions {
+        justify-content: flex-start;
+    }
+
+    .control-flow-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 4px;
+    }
+}

@@ -5,6 +5,10 @@ from pathlib import Path
 from fastapi import FastAPI, File, HTTPException, Request, UploadFile
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
+from dashboard.analysis_service import (
+    AnalysisServiceError,
+    analyze_uploaded_program,
+)
 from dashboard.upload_service import (
     MAX_UPLOAD_SIZE,
     UPLOAD_DIR,
@@ -155,6 +159,23 @@ async def get_uploads():
         "uploads": uploads,
         "count": len(uploads),
     }
+
+
+@app.post("/api/analysis/{upload_id}")
+async def analyze_upload(upload_id: str):
+    """Analyze an uploaded COBOL program without executing it."""
+
+    try:
+        return analyze_uploaded_program(
+            upload_id=upload_id,
+            upload_dir=UPLOAD_DIR,
+        )
+    except AnalysisServiceError as exc:
+        status_code = 404 if str(exc) == "Uploaded source was not found." else 400
+        raise HTTPException(
+            status_code=status_code,
+            detail=str(exc),
+        ) from exc
 
 
 @app.get("/healthz")

@@ -25,10 +25,9 @@
                 </a>
                 <a class="nav-link" href="#programs">
                     <span>⌘</span> COBOL Programs
-
+                </a>
                 <a class="nav-link" href="#uploads">
                     <span>↑</span> Source Uploads
-                </a>
                 </a>
                 <a class="nav-link" href="#analysis">
                     <span>◇</span> Analysis
@@ -206,17 +205,51 @@
                </p>
             </section>
 
-            <section class="lower-grid">
-                <article class="panel" id="analysis">
-                    <div class="eyebrow">ANALYSIS ENGINE</div>
-                    <h2>COBOL Analysis</h2>
-                    <p class="panel-description">
-                        The parser and analysis modules are available in the
-                        current backend.
-                    </p>
-                    <span class="feature-label">CORE ENGINE IMPLEMENTED</span>
-                </article>
+            <section class="panel analysis-panel" id="analysis">
+                <div class="panel-heading">
+                    <div>
+                        <div class="eyebrow">STATIC ANALYSIS ENGINE</div>
+                        <h2>COBOL Analysis Results</h2>
+                    </div>
+                    <span class="count-pill" id="analysis-status">WAITING</span>
+                </div>
 
+                <p class="panel-description" id="analysis-message">
+                    Upload a COBOL program and its required copybooks, then
+                    select Analyze in the upload history to inspect its structure.
+                </p>
+
+                <div id="analysis-results" hidden>
+                    <div id="analysis-overview" class="analysis-overview"></div>
+
+                    <div class="analysis-section">
+                        <h3>Copybooks</h3>
+                        <div id="analysis-copybooks"></div>
+                    </div>
+
+                    <div class="analysis-section">
+                        <h3>Symbol Table</h3>
+                        <div id="analysis-symbols"></div>
+                    </div>
+
+                    <div class="analysis-section">
+                        <h3>Data Flow</h3>
+                        <div id="analysis-data-flow"></div>
+                    </div>
+
+                    <div class="analysis-section">
+                        <h3>Dependencies</h3>
+                        <div id="analysis-dependencies"></div>
+                    </div>
+
+                    <div class="analysis-section">
+                        <h3>Control Flow</h3>
+                        <div id="analysis-control-flow"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="lower-grid">
                 <article class="panel" id="tools">
                     <div class="eyebrow">MODEL CONTEXT PROTOCOL</div>
                     <h2>Tool Integration</h2>

@@ -1,4 +1,3 @@
-
 "use strict";
 
 const ALLOWED_EXTENSIONS = new Set([".cbl", ".cob", ".cpy"]);
@@ -14,6 +13,294 @@ const uploadList = document.querySelector("#upload-list");
 const uploadCount = document.querySelector("#upload-count");
 const refreshButton = document.querySelector("#refresh-uploads");
 
+const analysisStatus = document.querySelector("#analysis-status");
+const analysisMessage = document.querySelector("#analysis-message");
+const analysisResults = document.querySelector("#analysis-results");
+
+function element(tag, className, text) {
+    const node = document.createElement(tag);
+
+    if (className) node.className = className;
+    if (text !== undefined && text !== null) {
+        node.textContent = String(text);
+    }
+
+    return node;
+}
+
+function safeArray(value) {
+    return Array.isArray(value) ? value : [];
+}
+
+function displayValue(value) {
+    if (value === null || value === undefined || value === "") {
+        return "—";
+    }
+
+    if (Array.isArray(value)) {
+        return value.length ? value.map(displayValue).join(", ") : "—";
+    }
+
+    if (typeof value === "object") {
+        return JSON.stringify(value);
+    }
+
+    return String(value);
+}
+
+function setAnalysisState(status, message, isError = false) {
+    analysisStatus.textContent = status;
+    analysisMessage.textContent = message;
+    analysisMessage.classList.toggle("error", isError);
+}
+
+function createTable(headers, rows) {
+    const wrapper = element("div", "analysis-table-wrapper");
+    const table = element("table", "analysis-table");
+    const thead = document.createElement("thead");
+    const headerRow = document.createElement("tr");
+
+    for (const header of headers) {
+        headerRow.append(element("th", "", header));
+    }
+
+    thead.append(headerRow);
+
+    const tbody = document.createElement("tbody");
+
+    if (!rows.length) {
+        const row = document.createElement("tr");
+        const cell = element("td", "empty-state", "No records found.");
+        cell.colSpan = headers.length;
+        row.append(cell);
+        tbody.append(row);
+    } else {
+        for (const values of rows) {
+            const row = document.createElement("tr");
+
+            for (const value of values) {
+                row.append(element("td", "", displayValue(value)));
+            }
+
+            tbody.append(row);
+        }
+    }
+
+    table.append(thead, tbody);
+    wrapper.append(table);
+
+    return wrapper;
+}
+
+function renderOverview(program, analysis) {
+    const container = document.querySelector("#analysis-overview");
+    container.replaceChildren();
+
+    const metrics = [
+        ["PROGRAM", program.name],
+        ["COPYBOOKS", safeArray(analysis.copybooks).length],
+        ["SYMBOLS", safeArray(analysis.symbols).length],
+        ["DATA FLOW", safeArray(analysis.data_flow).length],
+        ["DEPENDENCIES", safeArray(analysis.dependencies).length],
+        ["CONTROL FLOW", safeArray(analysis.control_flow).length],
+    ];
+
+    for (const [label, value] of metrics) {
+        const card = element("article", "analysis-metric");
+        card.append(
+            element("span", "analysis-metric-label", label),
+            element("strong", "analysis-metric-value", value)
+        );
+        container.append(card);
+    }
+
+    const copybookNames = element(
+        "p",
+        "analysis-program-copybooks",
+        `Referenced copybooks: ${
+            safeArray(program.copybooks).join(", ") || "None"
+        }`
+    );
+
+    container.append(copybookNames);
+}
+
+function renderCopybooks(copybooks) {
+    const container = document.querySelector("#analysis-copybooks");
+    container.replaceChildren();
+
+    if (!copybooks.length) {
+        container.append(element("p", "empty-state", "No copybooks used."));
+        return;
+    }
+
+    for (const copybook of copybooks) {
+        const card = element("article", "analysis-copybook");
+        const fields = safeArray(copybook.fields);
+
+        card.append(
+            element("h4", "", copybook.name || "Unnamed copybook"),
+            element("p", "analysis-muted", `${fields.length} declared fields`)
+        );
+
+        card.append(createTable(
+            ["Field", "Level", "Type", "Picture", "Digits", "Scale"],
+            fields.map(field => [
+                field.name,
+                field.level,
+                field.data_type,
+                field.picture,
+                field.digits,
+                field.scale,
+            ])
+        ));
+
+        container.append(card);
+    }
+}
+
+function renderSymbols(symbols) {
+    const container = document.querySelector("#analysis-symbols");
+
+    container.replaceChildren(createTable(
+        ["Variable", "Level", "Type", "Picture", "Digits", "Scale"],
+        symbols.map(symbol => [
+            symbol.name,
+            symbol.level,
+            symbol.data_type,
+            symbol.picture,
+            symbol.digits,
+            symbol.scale,
+        ])
+    ));
+}
+
+function renderDataFlow(statements) {
+    const container = document.querySelector("#analysis-data-flow");
+
+    container.replaceChildren(createTable(
+        ["Line", "Statement", "Operands", "Reads", "Writes"],
+        statements.map(statement => [
+            statement.line,
+            statement.kind,
+            statement.operands,
+            statement.reads,
+            statement.writes,
+        ])
+    ));
+}
+
+function renderDependencies(dependencies) {
+    const container = document.querySelector("#analysis-dependencies");
+
+    container.replaceChildren(createTable(
+        ["Source", "Target", "Source Line"],
+        dependencies.map(dependency => [
+            dependency.source,
+            dependency.target,
+            dependency.line,
+        ])
+    ));
+}
+
+function renderControlFlow(nodes) {
+    const container = document.querySelector("#analysis-control-flow");
+    container.replaceChildren();
+
+    if (!nodes.length) {
+        container.append(element("p", "empty-state", "No control-flow nodes."));
+        return;
+    }
+
+    function appendNodes(parent, items, depth = 0) {
+        for (const item of items) {
+            const node = element("div", "control-flow-node");
+            node.style.marginLeft = `${Math.min(depth, 8) * 16}px`;
+
+            const heading = element("div", "control-flow-heading");
+            heading.append(
+                element("strong", "", item.kind || "Statement"),
+                element("span", "analysis-muted", `Line ${displayValue(item.line)}`)
+            );
+
+            node.append(heading);
+
+            if (safeArray(item.operands).length) {
+                node.append(element(
+                    "p",
+                    "control-flow-detail",
+                    `Operands: ${displayValue(item.operands)}`
+                ));
+            }
+
+            parent.append(node);
+
+            const thenBranch = safeArray(item.then_branch);
+            const elseBranch = safeArray(item.else_branch);
+
+            if (thenBranch.length) {
+                node.append(element("span", "branch-label", "THEN"));
+                appendNodes(node, thenBranch, depth + 1);
+            }
+
+            if (elseBranch.length) {
+                node.append(element("span", "branch-label", "ELSE"));
+                appendNodes(node, elseBranch, depth + 1);
+            }
+        }
+    }
+
+    appendNodes(container, nodes);
+}
+
+function renderAnalysis(payload) {
+    const analysis = payload.analysis;
+    const program = analysis.program || {};
+
+    renderOverview(program, analysis);
+    renderCopybooks(safeArray(analysis.copybooks));
+    renderSymbols(safeArray(analysis.symbols));
+    renderDataFlow(safeArray(analysis.data_flow));
+    renderDependencies(safeArray(analysis.dependencies));
+    renderControlFlow(safeArray(analysis.control_flow));
+
+    analysisResults.hidden = false;
+    setAnalysisState("COMPLETE", `Analysis completed for ${program.name || "program"}.`);
+    document.querySelector("#analysis").scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+    });
+}
+
+async function analyzeUpload(uploadId, button) {
+    button.disabled = true;
+    button.textContent = "Analyzing...";
+
+    analysisResults.hidden = true;
+    setAnalysisState("RUNNING", "Parsing and analyzing uploaded COBOL source...");
+
+    try {
+        const response = await fetch(
+            `/api/analysis/${encodeURIComponent(uploadId)}`,
+            { method: "POST" }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.detail || "Analysis failed.");
+        }
+
+        renderAnalysis(result);
+    } catch (error) {
+        setAnalysisState("FAILED", error.message, true);
+        analysisResults.hidden = true;
+    } finally {
+        button.disabled = false;
+        button.textContent = "Analyze";
+    }
+}
+
 if (
     !form || !fileInput || !dropzone || !selectedFile ||
     !uploadButton || !uploadMessage || !uploadList ||
@@ -25,15 +312,11 @@ if (
         uploadMessage.textContent = message;
         uploadMessage.className = "upload-message";
 
-        if (type) {
-            uploadMessage.classList.add(type);
-        }
+        if (type) uploadMessage.classList.add(type);
     }
 
     function validateFile(file) {
-        if (!file) {
-            return "Please select a file.";
-        }
+        if (!file) return "Please select a file.";
 
         const extension = file.name.includes(".")
             ? `.${file.name.split(".").pop().toLowerCase()}`
@@ -43,10 +326,7 @@ if (
             return "Unsupported file type. Use .cbl, .cob or .cpy.";
         }
 
-        if (file.size === 0) {
-            return "Empty files are not allowed.";
-        }
-
+        if (file.size === 0) return "Empty files are not allowed.";
         if (file.size > MAX_UPLOAD_SIZE) {
             return "File exceeds the 1 MB size limit.";
         }
@@ -63,7 +343,6 @@ if (
         }
 
         const error = validateFile(file);
-
         selectedFile.textContent = file.name;
         uploadButton.disabled = Boolean(error);
         setMessage(error, error ? "error" : "");
@@ -73,26 +352,23 @@ if (
         handleFileSelection(fileInput.files[0]);
     });
 
-    dropzone.addEventListener("dragover", (event) => {
+    dropzone.addEventListener("dragover", event => {
         event.preventDefault();
         dropzone.classList.add("dragover");
     });
 
-    dropzone.addEventListener("dragleave", (event) => {
+    dropzone.addEventListener("dragleave", event => {
         if (!dropzone.contains(event.relatedTarget)) {
             dropzone.classList.remove("dragover");
         }
     });
 
-    dropzone.addEventListener("drop", (event) => {
+    dropzone.addEventListener("drop", event => {
         event.preventDefault();
         dropzone.classList.remove("dragover");
 
         const file = event.dataTransfer.files[0];
-
-        if (!file) {
-            return;
-        }
+        if (!file) return;
 
         const transfer = new DataTransfer();
         transfer.items.add(file);
@@ -102,25 +378,15 @@ if (
     });
 
     function formatFileSize(bytes) {
-        if (bytes < 1024) {
-            return `${bytes} B`;
-        }
-
+        if (bytes < 1024) return `${bytes} B`;
         return `${(bytes / 1024).toFixed(1)} KB`;
     }
 
     function createHistoryItem(upload) {
-        const item = document.createElement("article");
-        item.className = "upload-item";
-
-        const info = document.createElement("div");
-        info.className = "upload-file-info";
-
-        const name = document.createElement("strong");
-        name.textContent = upload.original_filename;
-
-        const metadata = document.createElement("span");
-        metadata.className = "upload-file-meta";
+        const item = element("article", "upload-item");
+        const info = element("div", "upload-file-info");
+        const name = element("strong", "", upload.original_filename);
+        const metadata = element("span", "upload-file-meta");
 
         const date = new Date(upload.uploaded_at);
         const formattedDate = Number.isNaN(date.getTime())
@@ -134,23 +400,39 @@ if (
             `${upload.extension.toUpperCase()} · ` +
             `${formatFileSize(upload.size)} · ${formattedDate}`;
 
-        const status = document.createElement("span");
-        status.className = "upload-status";
-        status.textContent = upload.status.toUpperCase();
+        const status = element(
+            "span",
+            "upload-status",
+            String(upload.status || "stored").toUpperCase()
+        );
 
         info.append(name, metadata);
-        item.append(info, status);
+
+        const actions = element("div", "upload-item-actions");
+
+        if ([".cbl", ".cob"].includes(upload.extension.toLowerCase())) {
+            const analyzeButton = element("button", "analyze-button", "Analyze");
+            analyzeButton.type = "button";
+
+            analyzeButton.addEventListener("click", () => {
+                analyzeUpload(upload.upload_id, analyzeButton);
+            });
+
+            actions.append(analyzeButton);
+        } else {
+            actions.append(element("span", "copybook-label", "COPYBOOK"));
+        }
+
+        actions.append(status);
+        item.append(info, actions);
 
         return item;
     }
 
     async function loadUploads() {
-        uploadList.replaceChildren();
-
-        const loading = document.createElement("p");
-        loading.className = "empty-state";
-        loading.textContent = "Loading uploaded files...";
-        uploadList.append(loading);
+        uploadList.replaceChildren(
+            element("p", "empty-state", "Loading uploaded files...")
+        );
 
         try {
             const response = await fetch("/api/uploads");
@@ -160,16 +442,15 @@ if (
             }
 
             const data = await response.json();
-            const uploads = data.uploads;
+            const uploads = safeArray(data.uploads);
 
             uploadList.replaceChildren();
             uploadCount.textContent = `${data.count} uploaded`;
 
-            if (!Array.isArray(uploads) || uploads.length === 0) {
-                const empty = document.createElement("p");
-                empty.className = "empty-state";
-                empty.textContent = "No source files uploaded yet.";
-                uploadList.append(empty);
+            if (!uploads.length) {
+                uploadList.append(
+                    element("p", "empty-state", "No source files uploaded yet.")
+                );
                 return;
             }
 
@@ -177,16 +458,13 @@ if (
                 uploadList.append(createHistoryItem(upload));
             }
         } catch (error) {
-            uploadList.replaceChildren();
-
-            const message = document.createElement("p");
-            message.className = "empty-state";
-            message.textContent = error.message;
-            uploadList.append(message);
+            uploadList.replaceChildren(
+                element("p", "empty-state", error.message)
+            );
         }
     }
 
-    form.addEventListener("submit", async (event) => {
+    form.addEventListener("submit", async event => {
         event.preventDefault();
 
         const file = fileInput.files[0];
@@ -213,9 +491,7 @@ if (
             const result = await response.json();
 
             if (!response.ok) {
-                throw new Error(
-                    result.detail || "Upload failed."
-                );
+                throw new Error(result.detail || "Upload failed.");
             }
 
             setMessage(
@@ -223,13 +499,11 @@ if (
                 "success"
             );
 
-
             form.reset();
             selectedFile.textContent = "No file selected";
             uploadButton.disabled = true;
 
             await loadUploads();
-
         } catch (error) {
             setMessage(error.message, "error");
         } finally {
@@ -240,7 +514,6 @@ if (
     });
 
     refreshButton.addEventListener("click", loadUploads);
-
     loadUploads();
 }
 
