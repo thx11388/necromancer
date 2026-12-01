@@ -173,7 +173,7 @@ def test_rejects_source_symlink_outside_upload_directory(tmp_path):
 
     with pytest.raises(
         AnalysisServiceError,
-        match="Uploaded source path is invalid",
+        match="Uploaded source was not found.",
     ):
         analyze_uploaded_program(
             program["upload_id"],

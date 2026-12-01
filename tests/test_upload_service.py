@@ -221,3 +221,20 @@ def test_lists_multiple_uploads_newest_first(tmp_path):
     assert len(uploads) == 2
     assert uploads[0]["upload_id"] == second["upload_id"]
     assert uploads[1]["upload_id"] == first["upload_id"]
+
+
+def test_listing_rejects_symlinked_source_file(tmp_path):
+    result = store_source_file(
+        "loan_calculator.cbl",
+        VALID_SOURCE,
+        upload_dir=tmp_path,
+    )
+
+    external_source = tmp_path.parent / "external.cbl"
+    external_source.write_bytes(VALID_SOURCE)
+
+    source_path = tmp_path / result["stored_filename"]
+    source_path.unlink()
+    source_path.symlink_to(external_source)
+
+    assert list_source_files(upload_dir=tmp_path) == []

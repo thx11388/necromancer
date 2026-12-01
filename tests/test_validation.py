@@ -137,3 +137,80 @@ def test_rejects_nan(loan_specification):
 def test_rejects_non_object_inputs(loan_specification):
     with pytest.raises(InputValidationError, match="JSON object"):
         validate_tool_inputs(loan_specification, [100000, 5, 240])
+
+
+@pytest.mark.parametrize(
+    ("field", "value"),
+    [
+        ("principal", -1),
+        ("principal", 1_000_000_000),
+        ("annual_rate", 100),
+        ("months", 1000),
+    ],
+)
+def test_rejects_values_outside_cobol_picture(
+    loan_specification,
+    field,
+    value,
+):
+    inputs = {
+        "principal": 100000.0,
+        "annual_rate": 5.0,
+        "months": 240,
+    }
+    inputs[field] = value
+
+    with pytest.raises(InputValidationError, match="range"):
+        validate_tool_inputs(loan_specification, inputs)
+
+
+def test_rejects_excess_decimal_precision(loan_specification):
+    inputs = {
+        "principal": 100000.123,
+        "annual_rate": 5.0,
+        "months": 240,
+    }
+
+    with pytest.raises(InputValidationError, match="precision"):
+        validate_tool_inputs(loan_specification, inputs)
+
+
+def test_accepts_values_at_cobol_picture_limits(loan_specification):
+    inputs = {
+        "principal": 999_999_999.99,
+        "annual_rate": 99.99,
+        "months": 999,
+    }
+
+    assert validate_tool_inputs(loan_specification, inputs) == inputs
+
+
+def test_accepts_smallest_valid_fractional_value(loan_specification):
+    inputs = {
+        "principal": 0.01,
+        "annual_rate": 0.01,
+        "months": 1,
+    }
+
+    assert validate_tool_inputs(loan_specification, inputs) == inputs
+
+
+def test_rejects_fraction_beyond_allowed_scale(loan_specification):
+    inputs = {
+        "principal": 100000.001,
+        "annual_rate": 5.0,
+        "months": 240,
+    }
+
+    with pytest.raises(InputValidationError, match="precision"):
+        validate_tool_inputs(loan_specification, inputs)
+
+
+def test_accepts_maximum_annual_rate(loan_specification):
+    inputs = {
+        "principal": 100000.0,
+        "annual_rate": 99.99,
+        "months": 240,
+    }
+
+    assert validate_tool_inputs(loan_specification, inputs) == inputs

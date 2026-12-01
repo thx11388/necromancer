@@ -123,6 +123,9 @@ def list_source_files(upload_dir: Path = UPLOAD_DIR) -> list[dict]:
 
     for metadata_path in upload_dir.glob("*.json"):
         try:
+            if metadata_path.is_symlink() or not metadata_path.is_file():
+                continue
+
             with metadata_path.open("r", encoding="utf-8") as metadata_file:
                 metadata = json.load(metadata_file)
 
@@ -148,7 +151,7 @@ def list_source_files(upload_dir: Path = UPLOAD_DIR) -> list[dict]:
 
             source_path = upload_dir / stored_filename
 
-            if not source_path.is_file():
+            if source_path.is_symlink() or not source_path.is_file():
                 continue
 
             required_fields = (
