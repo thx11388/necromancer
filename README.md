@@ -115,6 +115,18 @@ cobc -x \
     examples/interest_system/simple_interest.cbl
 ```
 
+## Run the dashboard
+
+Start the development server:
+
+```bash
+uvicorn dashboard.app:app --reload --host 127.0.0.1 --port 8000
+```
+
+Open `http://127.0.0.1:8000/` in your browser.
+
+The dashboard supports source uploads, static analysis, tool specification generation, and natural-language requests through the trusted MCP tools. Uploaded source files are never compiled or executed automatically.
+
 ## Run the MCP server
 
 Start the server with:
@@ -138,27 +150,34 @@ Run the complete test suite:
 pytest -q
 ```
 
-The current development baseline is **82 passing tests**.
+The current development baseline is **189 passing tests**.
 
 ## Current implementation scope
 
 Necromancer currently supports a defined subset of COBOL constructs.
 It is not intended to be a complete COBOL compiler or parser.
 
-The MCP server currently loads generated interface JSON files and
-configured COBOL executables. The complete automated workflow from
-arbitrary COBOL source to deployed MCP tools remains under development.
+The dashboard supports source upload, static analysis, and MCP tool
+specification generation. Generated specifications are for inspection
+only: they are not registered or executed automatically. The MCP server
+exposes only trusted, preconfigured COBOL executables. The dashboard agent
+uses deterministic intent extraction to invoke these configured tools.
 
 ## Security considerations
 
 Security is a core design objective.
 
-Generated tools must not write to real business data files.
-Execution, input validation, output handling, and process isolation
-require further security hardening before production use.
+Uploaded COBOL source files are statically analyzed and are never
+compiled or executed automatically. Generated specifications are not
+registered automatically. Runtime inputs are validated against the
+generated schemas and COBOL numeric constraints. Upload handling includes
+file validation and symlink checks. Only trusted, preconfigured
+executables are exposed through the MCP server.
 
-The current implementation is a research and demonstration prototype.
-Do not connect it to production systems or sensitive business data.
+This remains a research and demonstration prototype. Production use
+requires additional controls, including authentication, authorization,
+resource limits, and deployment-level process isolation.
+
 
 ## Development status
 
@@ -167,5 +186,5 @@ Do not connect it to production systems or sensitive business data.
 - Week 2 — Parsing and analysis engine: completed.
 - Week 3 — MCP generation and runtime integration: core functionality
   implemented and validated.
-- Week 4 — Dashboard and AI-agent demonstration: planned.
-- Week 5 — Security hardening, regression testing, and submission: planned.
+- Week 4 — Dashboard and AI-agent integration: completed.
+- Week 5 — Security hardening and regression testing: completed; submission preparation: in progress.
