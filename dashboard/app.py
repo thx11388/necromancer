@@ -3,7 +3,7 @@
 from pathlib import Path
 
 from fastapi import FastAPI, File, HTTPException, Request, UploadFile
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from dashboard.generation_service import (
@@ -23,6 +23,7 @@ from dashboard.upload_service import (
 )
 
 from server.config import PROGRAM_CONFIGS
+from agent.orchestrator import AgentOrchestrator
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
@@ -188,6 +189,26 @@ class ToolGenerationRequest(BaseModel):
 
     tool_name: str
     description: str
+
+
+class AgentRequest(BaseModel):
+    """Natural-language request submitted to the Necromancer agent."""
+
+    request: str = Field(min_length=1, max_length=2000)
+
+
+@app.post("/api/agent")
+async def run_agent(payload: AgentRequest):
+    """Process a natural-language request using trusted MCP tools."""
+
+    result = await AgentOrchestrator().process(payload.request)
+
+    return {
+        "success": result.success,
+        "message": result.message,
+        "tool_name": result.tool_name,
+        "tool_result": result.tool_result,
+    }
 
 
 @app.post("/api/generation/{upload_id}")

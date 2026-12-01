@@ -25,6 +25,14 @@ const generationStatus = document.querySelector("#generation-status");
 const generationResults = document.querySelector("#generation-results");
 const generationOutput = document.querySelector("#generation-output");
 
+const agentForm = document.querySelector("#agent-form");
+const agentRequest = document.querySelector("#agent-request");
+const agentSubmit = document.querySelector("#agent-submit");
+const agentConversation = document.querySelector("#agent-conversation");
+const agentStatus = document.querySelector("#agent-status");
+const agentResult = document.querySelector("#agent-result");
+const agentOutput = document.querySelector("#agent-output");
+
 let currentAnalyzedUploadId = null;
 
 function element(tag, className, text) {
@@ -399,6 +407,109 @@ if (
         } finally {
             generateToolButton.disabled = !currentAnalyzedUploadId;
             generateToolButton.textContent = "Generate MCP Specification";
+        }
+    });
+}
+
+if (
+    agentForm && agentRequest && agentSubmit &&
+    agentConversation && agentStatus && agentResult && agentOutput
+) {
+    agentForm.addEventListener("submit", async event => {
+        event.preventDefault();
+
+        const request = agentRequest.value.trim();
+
+        if (!request) {
+            agentStatus.textContent = "Enter a request first.";
+            agentStatus.classList.add("error");
+            return;
+        }
+
+        agentSubmit.disabled = true;
+        agentSubmit.textContent = "Processing...";
+        agentStatus.textContent = "The agent is processing your request...";
+        agentStatus.classList.remove("error");
+        agentResult.hidden = true;
+        agentOutput.textContent = "";
+
+        if (agentConversation.querySelector(".empty-state")) {
+            agentConversation.replaceChildren();
+        }
+
+        agentConversation.append(
+            element("div", "agent-message user", request)
+        );
+
+        const loadingMessage = element(
+            "div",
+            "agent-message assistant",
+            "Thinking and invoking the appropriate trusted MCP tool..."
+        );
+        agentConversation.append(loadingMessage);
+
+        try {
+            const response = await fetch("/api/agent", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({ request }),
+            });
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    result.detail || "The agent request failed."
+                );
+            }
+
+            loadingMessage.remove();
+
+            const messageClass = result.success
+                ? "agent-message assistant"
+                : "agent-message assistant error";
+
+            agentConversation.append(
+                element(
+                    "div",
+                    messageClass,
+                    result.message || "The agent returned no message."
+                )
+            );
+
+            if (
+                result.tool_result !== null &&
+                result.tool_result !== undefined
+            ) {
+                agentOutput.textContent = JSON.stringify(
+                    result.tool_result,
+                    null,
+                    2
+                );
+                agentResult.hidden = false;
+            }
+
+            agentStatus.textContent = result.success
+                ? `Completed${result.tool_name ? ` using ${result.tool_name}.` : "."}`
+                : "The request could not be completed.";
+
+            if (!result.success) {
+                agentStatus.classList.add("error");
+            }
+        } catch (error) {
+            loadingMessage.remove();
+
+            agentConversation.append(
+                element("div", "agent-message assistant error", error.message)
+            );
+
+            agentStatus.textContent = error.message;
+            agentStatus.classList.add("error");
+        } finally {
+            agentSubmit.disabled = false;
+            agentSubmit.textContent = "Send Request";
         }
     });
 }

@@ -316,6 +316,63 @@
                         and no automatic MCP server registration.
                     </p>
                 </article>
+
+                <article class="panel" id="agent">
+                    <div class="eyebrow">NATURAL LANGUAGE INTERFACE</div>
+                    <h2>Necromancer AI Agent</h2>
+
+                    <p class="panel-description">
+                        Ask the agent to perform a supported loan payment or
+                        simple-interest calculation using trusted MCP tools.
+                    </p>
+
+                    <div
+                        id="agent-conversation"
+                        class="agent-conversation"
+                        aria-live="polite"
+                    >
+                        <p class="empty-state">
+                            Example: Calculate a loan payment for principal
+                            10000, annual rate 5%, over 24 months.
+                        </p>
+                    </div>
+
+                    <form id="agent-form" class="agent-form">
+                        <div class="form-group">
+                            <label for="agent-request">Your request</label>
+                            <textarea
+                                id="agent-request"
+                                name="request"
+                                rows="3"
+                                maxlength="2000"
+                                placeholder="Describe the calculation you need..."
+                                required
+                            ></textarea>
+                        </div>
+
+                        <button
+                            id="agent-submit"
+                            class="analyze-button"
+                            type="submit"
+                        >
+                            Send Request
+                        </button>
+                    </form>
+
+                    <p id="agent-status" class="agent-status" aria-live="polite">
+                        Ready to receive a request.
+                    </p>
+
+                    <div id="agent-result" class="agent-result" hidden>
+                        <h3>Tool Result</h3>
+                        <pre id="agent-output"></pre>
+                    </div>
+
+                    <p class="generation-safety">
+                        Safety: the agent can invoke only trusted, configured
+                        MCP tools. Uploaded source files are never executed.
+                    </p>
+                </article>
             </section>
 
 
