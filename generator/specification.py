@@ -143,14 +143,6 @@ def build_tool_specification(
                 f"Output field not declared: {field_name}"
             )
 
-    outputs = []
-
-    for field_name in output_fields:
-        if field_name not in symbols:
-            raise ToolSpecificationError(
-                f"Output field not declared: {field_name}"
-            )
-
         output = {
             "name": _to_parameter_name(field_name),
             "cobol_field": field_name,

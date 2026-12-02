@@ -163,3 +163,21 @@ def test_build_multi_output_tool_specification(loan_interface):
 
     assert spec["outputs"][1]["name"] == "total_amount"
     assert spec["outputs"][1]["display_label"] == "TOTAL AMOUNT"
+
+
+def test_rejects_undeclared_output_field(loan_interface):
+    """build_tool_specification raises when a DISPLAY field is absent from symbols."""
+    loan_interface["data_flow"] = [
+        {"kind": "ACCEPT", "writes": ["WS-PRINCIPAL"]},
+        {"kind": "ACCEPT", "writes": ["WS-ANNUAL-RATE"]},
+        {"kind": "ACCEPT", "writes": ["WS-MONTHS"]},
+        # WS-UNDECLARED is referenced by DISPLAY but not present in symbols.
+        {"kind": "DISPLAY", "reads": ["WS-UNDECLARED"]},
+    ]
+
+    with pytest.raises(ToolSpecificationError, match="Output field not declared"):
+        build_tool_specification(
+            loan_interface,
+            "calculate_loan_payment",
+            "Should raise before producing a spec.",
+        )
