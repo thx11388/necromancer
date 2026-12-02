@@ -79,7 +79,7 @@ Outputs:
 Clone the repository and enter its directory:
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/thx11388/necromancer.git
 cd necromancer
 ```
 
@@ -150,7 +150,7 @@ Run the complete test suite:
 pytest -q
 ```
 
-The current development baseline is **189 passing tests**.
+The current development baseline is **195 passing tests**.
 
 ## Current implementation scope
 
@@ -158,10 +158,20 @@ Necromancer currently supports a defined subset of COBOL constructs.
 It is not intended to be a complete COBOL compiler or parser.
 
 The dashboard supports source upload, static analysis, and MCP tool
-specification generation. Generated specifications are for inspection
-only: they are not registered or executed automatically. The MCP server
-exposes only trusted, preconfigured COBOL executables. The dashboard agent
-uses deterministic intent extraction to invoke these configured tools.
+specification generation. These stages are separate:
+
+- Analysis: uploaded COBOL source and copybooks are inspected statically.
+  Uploaded programs are not compiled or executed.
+- Generation: the generator produces inspectable MCP tool specifications.
+  They are not automatically registered or executed.
+- Runtime: the MCP server exposes only trusted, preconfigured COBOL
+  executables. When a configured tool is invoked, the runtime validates
+  its inputs, calls the existing executable, and parses its output into
+  structured results.
+
+The dashboard agent uses deterministic intent extraction to select and
+invoke these configured MCP tools; it does not use an autonomous
+LLM-based reasoning loop.
 
 ## Security considerations
 
@@ -188,3 +198,23 @@ resource limits, and deployment-level process isolation.
   implemented and validated.
 - Week 4 — Dashboard and AI-agent integration: completed.
 - Week 5 — Security hardening and regression testing: completed; submission preparation: in progress.
+
+## Golden-value regression tests
+
+Run the dedicated tests:
+
+```bash
+pytest -v tests/test_equivalence.py
+```
+
+The six cases invoke the trusted COBOL example executables through the runtime and compare structured outputs against independently calculated expected values.
+
+Coverage:
+- Loan calculator: standard repayment, zero interest, and short-term loan.
+- Simple interest: standard rate, zero rate, and fractional rate.
+
+Latest verified results:
+- Golden-value tests: **6 passed**.
+- Complete test suite: **195 passed**.
+
+These tests validate the listed scenarios; they are not a formal equivalence proof for arbitrary COBOL programs.
