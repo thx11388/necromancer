@@ -121,3 +121,13 @@ def test_invalid_cobol_returns_400(upload_dir):
     )
 
     assert response.status_code == 400
+
+
+@pytest.mark.parametrize("bad_id", [
+    "../../../etc/passwd",
+    "..%2F..%2Fetc%2Fpasswd",
+    "not-a-uuid",
+])
+def test_analysis_rejects_path_traversal_upload_id(bad_id):
+    response = client.post(f"/api/analysis/{bad_id}")
+    assert response.status_code in (400, 404, 422)

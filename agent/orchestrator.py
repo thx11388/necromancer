@@ -152,6 +152,17 @@ class AgentOrchestrator:
                 ),
             )
 
+        nan_fields = [
+            name for name, value in required.items()
+            if isinstance(value, float) and math.isnan(value)
+        ]
+        if nan_fields:
+            return AgentResponse(
+                success=False,
+                message="Please provide valid numeric values.",
+                tool_name=tool_name,
+            )
+
         missing = [
             name for name, value in required.items()
             if value is None

@@ -47,9 +47,9 @@ def extract_tool_outputs(
 
         for label in labels:
             pattern = re.compile(
-                rf"{re.escape(label)}\s*:\s*"
+                rf"^{re.escape(label)}\s*:\s*"
                 rf"([-+]?\d+(?:\.\d+)?)",
-                re.IGNORECASE,
+                re.IGNORECASE | re.MULTILINE,
             )
 
             match = pattern.search(stdout)

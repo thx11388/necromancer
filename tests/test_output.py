@@ -78,6 +78,7 @@ def test_extract_zero_interest_payment(loan_specification):
 
 
 def test_reject_missing_output(loan_specification):
+
     stdout = "PROGRAM COMPLETED\n"
 
     with pytest.raises(OutputExtractionError, match="Output field not found"):
@@ -98,6 +99,41 @@ def test_reject_empty_output_specification():
 
 def test_extract_output_with_leading_spaces(loan_specification):
     stdout = "MONTHLY PAYMENT:  000000659.95\n"
+
+    result = extract_tool_outputs(loan_specification, stdout)
+
+    assert result["monthly_payment"] == 659.95
+
+
+def test_first_match_wins_when_spoofed_label_precedes_real_label(loan_specification):
+    """An earlier spoofed label must not override the first real label match.
+
+    The ^ anchor + re.MULTILINE means only line-start labels match, so
+    'EVIL HEADER: 0' on its own line does NOT match 'MONTHLY PAYMENT'.
+    The real MONTHLY PAYMENT label on a subsequent line is returned.
+    """
+    stdout = "EVIL HEADER: 0\nMONTHLY PAYMENT:659.95\n"
+    result = extract_tool_outputs(loan_specification, stdout)
+    assert result["monthly_payment"] == 659.95
+
+
+def test_first_occurrence_returned_when_label_appears_twice(loan_specification):
+    """When the same label appears twice, the first value is returned."""
+    stdout = "MONTHLY PAYMENT:100.00\nMONTHLY PAYMENT:999.99\n"
+    result = extract_tool_outputs(loan_specification, stdout)
+    assert result["monthly_payment"] == 100.0
+
+
+def test_bare_sign_with_no_digits_raises(loan_specification):
+    """A label followed by a bare sign and no digits must raise OutputExtractionError."""
+    stdout = "MONTHLY PAYMENT: -\n"
+    with pytest.raises(OutputExtractionError):
+        extract_tool_outputs(loan_specification, stdout)
+def test_rejects_label_embedded_mid_line(loan_specification):
+    stdout = (
+        "UNTRUSTED PREFIX MONTHLY PAYMENT:0\n"
+        "MONTHLY PAYMENT:659.95\n"
+    )
 
     result = extract_tool_outputs(loan_specification, stdout)
 

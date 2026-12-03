@@ -1,0 +1,282 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Add path confinement guard to `execute_cobol_program`": [
+      {
+        "executionId": "138295dd-bc9c-45ae-9957-a45e2da9de91",
+        "chatSessionId": "sess_c8483a21-daf4-4dbc-a00c-887e1e6d66b9",
+        "timestamp": 1796299949307
+      },
+      {
+        "executionId": "138295dd-bc9c-45ae-9957-a45e2da9de91",
+        "chatSessionId": "sess_c8483a21-daf4-4dbc-a00c-887e1e6d66b9",
+        "timestamp": 1796299962565
+      },
+      {
+        "executionId": "138295dd-bc9c-45ae-9957-a45e2da9de91",
+        "chatSessionId": "sess_c8483a21-daf4-4dbc-a00c-887e1e6d66b9",
+        "timestamp": 1796300592466
+      }
+    ],
+    "2. Write regression tests for path confinement (Finding 1)": [
+      {
+        "executionId": "138295dd-bc9c-45ae-9957-a45e2da9de91",
+        "chatSessionId": "sess_c8483a21-daf4-4dbc-a00c-887e1e6d66b9",
+        "timestamp": 1796299951244
+      },
+      {
+        "executionId": "138295dd-bc9c-45ae-9957-a45e2da9de91",
+        "chatSessionId": "sess_c8483a21-daf4-4dbc-a00c-887e1e6d66b9",
+        "timestamp": 1796300616572
+      },
+      {
+        "executionId": "5af782e7-275b-41e7-81e0-66394a1b15d4",
+        "chatSessionId": "sess_c8483a21-daf4-4dbc-a00c-887e1e6d66b9",
+        "timestamp": 1796302246206
+      },
+      {
+        "executionId": "5af782e7-275b-41e7-81e0-66394a1b15d4",
+        "chatSessionId": "sess_c8483a21-daf4-4dbc-a00c-887e1e6d66b9",
+        "timestamp": 1796302252109
+      },
+      {
+        "executionId": "5af782e7-275b-41e7-81e0-66394a1b15d4",
+        "chatSessionId": "sess_c8483a21-daf4-4dbc-a00c-887e1e6d66b9",
+        "timestamp": 1796302415579
+      }
+    ],
+    "3. Write regression test for input ordering (Finding 2)": [
+      {
+        "executionId": "138295dd-bc9c-45ae-9957-a45e2da9de91",
+        "chatSessionId": "sess_c8483a21-daf4-4dbc-a00c-887e1e6d66b9",
+        "timestamp": 1796299951530
+      },
+      {
+        "executionId": "138295dd-bc9c-45ae-9957-a45e2da9de91",
+        "chatSessionId": "sess_c8483a21-daf4-4dbc-a00c-887e1e6d66b9",
+        "timestamp": 1796300622298
+      },
+      {
+        "executionId": "5af782e7-275b-41e7-81e0-66394a1b15d4",
+        "chatSessionId": "sess_c8483a21-daf4-4dbc-a00c-887e1e6d66b9",
+        "timestamp": 1796302246300
+      },
+      {
+        "executionId": "5af782e7-275b-41e7-81e0-66394a1b15d4",
+        "chatSessionId": "sess_c8483a21-daf4-4dbc-a00c-887e1e6d66b9",
+        "timestamp": 1796302438229
+      },
+      {
+        "executionId": "5af782e7-275b-41e7-81e0-66394a1b15d4",
+        "chatSessionId": "sess_c8483a21-daf4-4dbc-a00c-887e1e6d66b9",
+        "timestamp": 1796302739942
+      }
+    ],
+    "4. Add line-anchor to output extraction regex (Finding 3)": [
+      {
+        "executionId": "138295dd-bc9c-45ae-9957-a45e2da9de91",
+        "chatSessionId": "sess_c8483a21-daf4-4dbc-a00c-887e1e6d66b9",
+        "timestamp": 1796299951653
+      },
+      {
+        "executionId": "138295dd-bc9c-45ae-9957-a45e2da9de91",
+        "chatSessionId": "sess_c8483a21-daf4-4dbc-a00c-887e1e6d66b9",
+        "timestamp": 1796300629206
+      },
+      {
+        "executionId": "5af782e7-275b-41e7-81e0-66394a1b15d4",
+        "chatSessionId": "sess_c8483a21-daf4-4dbc-a00c-887e1e6d66b9",
+        "timestamp": 1796302246378
+      },
+      {
+        "executionId": "5af782e7-275b-41e7-81e0-66394a1b15d4",
+        "chatSessionId": "sess_c8483a21-daf4-4dbc-a00c-887e1e6d66b9",
+        "timestamp": 1796302256987
+      },
+      {
+        "executionId": "5af782e7-275b-41e7-81e0-66394a1b15d4",
+        "chatSessionId": "sess_c8483a21-daf4-4dbc-a00c-887e1e6d66b9",
+        "timestamp": 1796302421037
+      }
+    ],
+    "5. Write regression tests for output extraction edge cases (Finding 3)": [
+      {
+        "executionId": "138295dd-bc9c-45ae-9957-a45e2da9de91",
+        "chatSessionId": "sess_c8483a21-daf4-4dbc-a00c-887e1e6d66b9",
+        "timestamp": 1796299951737
+      },
+      {
+        "executionId": "5af782e7-275b-41e7-81e0-66394a1b15d4",
+        "chatSessionId": "sess_c8483a21-daf4-4dbc-a00c-887e1e6d66b9",
+        "timestamp": 1796302246525
+      },
+      {
+        "executionId": "5af782e7-275b-41e7-81e0-66394a1b15d4",
+        "chatSessionId": "sess_c8483a21-daf4-4dbc-a00c-887e1e6d66b9",
+        "timestamp": 1796302836037
+      },
+      {
+        "executionId": "5af782e7-275b-41e7-81e0-66394a1b15d4",
+        "chatSessionId": "sess_c8483a21-daf4-4dbc-a00c-887e1e6d66b9",
+        "timestamp": 1796303091838
+      }
+    ],
+    "6. Add parametrised tool name regression tests (Finding 4)": [
+      {
+        "executionId": "138295dd-bc9c-45ae-9957-a45e2da9de91",
+        "chatSessionId": "sess_c8483a21-daf4-4dbc-a00c-887e1e6d66b9",
+        "timestamp": 1796299951878
+      },
+      {
+        "executionId": "138295dd-bc9c-45ae-9957-a45e2da9de91",
+        "chatSessionId": "sess_c8483a21-daf4-4dbc-a00c-887e1e6d66b9",
+        "timestamp": 1796300633780
+      },
+      {
+        "executionId": "5af782e7-275b-41e7-81e0-66394a1b15d4",
+        "chatSessionId": "sess_c8483a21-daf4-4dbc-a00c-887e1e6d66b9",
+        "timestamp": 1796302246606
+      },
+      {
+        "executionId": "5af782e7-275b-41e7-81e0-66394a1b15d4",
+        "chatSessionId": "sess_c8483a21-daf4-4dbc-a00c-887e1e6d66b9",
+        "timestamp": 1796302265134
+      },
+      {
+        "executionId": "5af782e7-275b-41e7-81e0-66394a1b15d4",
+        "chatSessionId": "sess_c8483a21-daf4-4dbc-a00c-887e1e6d66b9",
+        "timestamp": 1796302428641
+      }
+    ],
+    "7. Add explicit NaN guard to orchestrator (Finding 5)": [
+      {
+        "executionId": "138295dd-bc9c-45ae-9957-a45e2da9de91",
+        "chatSessionId": "sess_c8483a21-daf4-4dbc-a00c-887e1e6d66b9",
+        "timestamp": 1796299951962
+      },
+      {
+        "executionId": "138295dd-bc9c-45ae-9957-a45e2da9de91",
+        "chatSessionId": "sess_c8483a21-daf4-4dbc-a00c-887e1e6d66b9",
+        "timestamp": 1796300639952
+      },
+      {
+        "executionId": "5af782e7-275b-41e7-81e0-66394a1b15d4",
+        "chatSessionId": "sess_c8483a21-daf4-4dbc-a00c-887e1e6d66b9",
+        "timestamp": 1796302246687
+      },
+      {
+        "executionId": "5af782e7-275b-41e7-81e0-66394a1b15d4",
+        "chatSessionId": "sess_c8483a21-daf4-4dbc-a00c-887e1e6d66b9",
+        "timestamp": 1796302454510
+      },
+      {
+        "executionId": "5af782e7-275b-41e7-81e0-66394a1b15d4",
+        "chatSessionId": "sess_c8483a21-daf4-4dbc-a00c-887e1e6d66b9",
+        "timestamp": 1796302760522
+      }
+    ],
+    "8. Write regression tests for orchestrator NaN handling (Finding 5)": [
+      {
+        "executionId": "138295dd-bc9c-45ae-9957-a45e2da9de91",
+        "chatSessionId": "sess_c8483a21-daf4-4dbc-a00c-887e1e6d66b9",
+        "timestamp": 1796299952039
+      },
+      {
+        "executionId": "5af782e7-275b-41e7-81e0-66394a1b15d4",
+        "chatSessionId": "sess_c8483a21-daf4-4dbc-a00c-887e1e6d66b9",
+        "timestamp": 1796302246764
+      },
+      {
+        "executionId": "5af782e7-275b-41e7-81e0-66394a1b15d4",
+        "chatSessionId": "sess_c8483a21-daf4-4dbc-a00c-887e1e6d66b9",
+        "timestamp": 1796302857983
+      },
+      {
+        "executionId": "5af782e7-275b-41e7-81e0-66394a1b15d4",
+        "chatSessionId": "sess_c8483a21-daf4-4dbc-a00c-887e1e6d66b9",
+        "timestamp": 1796303098987
+      }
+    ],
+    "9. Write upload ID path traversal regression tests (Finding 6)": [
+      {
+        "executionId": "138295dd-bc9c-45ae-9957-a45e2da9de91",
+        "chatSessionId": "sess_c8483a21-daf4-4dbc-a00c-887e1e6d66b9",
+        "timestamp": 1796299952123
+      },
+      {
+        "executionId": "138295dd-bc9c-45ae-9957-a45e2da9de91",
+        "chatSessionId": "sess_c8483a21-daf4-4dbc-a00c-887e1e6d66b9",
+        "timestamp": 1796300646978
+      },
+      {
+        "executionId": "5af782e7-275b-41e7-81e0-66394a1b15d4",
+        "chatSessionId": "sess_c8483a21-daf4-4dbc-a00c-887e1e6d66b9",
+        "timestamp": 1796302246830
+      },
+      {
+        "executionId": "5af782e7-275b-41e7-81e0-66394a1b15d4",
+        "chatSessionId": "sess_c8483a21-daf4-4dbc-a00c-887e1e6d66b9",
+        "timestamp": 1796302464662
+      },
+      {
+        "executionId": "5af782e7-275b-41e7-81e0-66394a1b15d4",
+        "chatSessionId": "sess_c8483a21-daf4-4dbc-a00c-887e1e6d66b9",
+        "timestamp": 1796302781183
+      }
+    ],
+    "10. Write copybook path-traversal regression tests (Finding 7)": [
+      {
+        "executionId": "138295dd-bc9c-45ae-9957-a45e2da9de91",
+        "chatSessionId": "sess_c8483a21-daf4-4dbc-a00c-887e1e6d66b9",
+        "timestamp": 1796299952208
+      },
+      {
+        "executionId": "138295dd-bc9c-45ae-9957-a45e2da9de91",
+        "chatSessionId": "sess_c8483a21-daf4-4dbc-a00c-887e1e6d66b9",
+        "timestamp": 1796300653562
+      },
+      {
+        "executionId": "5af782e7-275b-41e7-81e0-66394a1b15d4",
+        "chatSessionId": "sess_c8483a21-daf4-4dbc-a00c-887e1e6d66b9",
+        "timestamp": 1796302246897
+      },
+      {
+        "executionId": "5af782e7-275b-41e7-81e0-66394a1b15d4",
+        "chatSessionId": "sess_c8483a21-daf4-4dbc-a00c-887e1e6d66b9",
+        "timestamp": 1796302482200
+      },
+      {
+        "executionId": "5af782e7-275b-41e7-81e0-66394a1b15d4",
+        "chatSessionId": "sess_c8483a21-daf4-4dbc-a00c-887e1e6d66b9",
+        "timestamp": 1796302801089
+      }
+    ],
+    "11. Write MCP server startup regression tests (Finding 8)": [
+      {
+        "executionId": "138295dd-bc9c-45ae-9957-a45e2da9de91",
+        "chatSessionId": "sess_c8483a21-daf4-4dbc-a00c-887e1e6d66b9",
+        "timestamp": 1796299952330
+      },
+      {
+        "executionId": "138295dd-bc9c-45ae-9957-a45e2da9de91",
+        "chatSessionId": "sess_c8483a21-daf4-4dbc-a00c-887e1e6d66b9",
+        "timestamp": 1796300663545
+      },
+      {
+        "executionId": "5af782e7-275b-41e7-81e0-66394a1b15d4",
+        "chatSessionId": "sess_c8483a21-daf4-4dbc-a00c-887e1e6d66b9",
+        "timestamp": 1796302246969
+      },
+      {
+        "executionId": "5af782e7-275b-41e7-81e0-66394a1b15d4",
+        "chatSessionId": "sess_c8483a21-daf4-4dbc-a00c-887e1e6d66b9",
+        "timestamp": 1796302498067
+      },
+      {
+        "executionId": "5af782e7-275b-41e7-81e0-66394a1b15d4",
+        "chatSessionId": "sess_c8483a21-daf4-4dbc-a00c-887e1e6d66b9",
+        "timestamp": 1796302817383
+      }
+    ]
+  }
+}

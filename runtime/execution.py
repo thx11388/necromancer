@@ -8,6 +8,8 @@ from typing import Any
 
 from runtime.validation import validate_tool_inputs
 
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+
 
 class CobolExecutionError(RuntimeError):
     """Raised when a COBOL program cannot execute successfully."""
@@ -34,7 +36,20 @@ def execute_cobol_program(
         inputs,
     )
 
-    executable = Path(executable_path).resolve()
+    unresolved = Path(executable_path)
+    if unresolved.is_symlink():
+        raise CobolExecutionError(
+            f"Symbolic links are not permitted as executables: {executable_path}"
+        )
+
+    executable = unresolved.resolve()
+
+    try:
+        executable.relative_to(PROJECT_ROOT)
+    except ValueError:
+        raise CobolExecutionError(
+            f"Executable is outside the project root: {executable}"
+        )
 
     if not executable.is_file():
         raise CobolExecutionError(

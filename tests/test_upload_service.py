@@ -223,6 +223,12 @@ def test_lists_multiple_uploads_newest_first(tmp_path):
     assert uploads[1]["upload_id"] == first["upload_id"]
 
 
+def test_rejects_copybook_with_path_traversal_filename():
+    """A copybook with a path-traversal filename must be rejected."""
+    with pytest.raises(UploadValidationError):
+        validate_source_file("../../evil/FOO.cpy", VALID_SOURCE)
+
+
 def test_listing_rejects_symlinked_source_file(tmp_path):
     result = store_source_file(
         "loan_calculator.cbl",

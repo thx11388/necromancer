@@ -215,6 +215,7 @@ def test_zero_loan_duration_is_rejected():
 
 
 def test_negative_loan_duration_is_rejected():
+
     agent = AgentOrchestrator()
 
     result = agent.understand_request(
@@ -228,6 +229,7 @@ def test_negative_loan_duration_is_rejected():
 
 
 def test_zero_simple_interest_duration_is_rejected():
+
     agent = AgentOrchestrator()
 
     result = agent.understand_request(
@@ -241,6 +243,7 @@ def test_zero_simple_interest_duration_is_rejected():
 
 
 def test_negative_simple_interest_duration_is_rejected():
+
     agent = AgentOrchestrator()
 
     result = agent.understand_request(
@@ -267,6 +270,7 @@ def test_fractional_year_loan_duration_requires_whole_months():
 
 
 def test_negative_year_loan_duration_is_rejected():
+
     agent = AgentOrchestrator()
 
     result = agent.understand_request(
@@ -277,3 +281,26 @@ def test_negative_year_loan_duration_is_rejected():
     assert isinstance(result, AgentResponse)
     assert result.success is False
     assert "months" in result.message or "duration" in result.message.lower()
+
+
+def test_nan_rate_produces_valid_numeric_values_message():
+    """A syntactically valid but semantically invalid rate (double decimal) → 'valid numeric values'."""
+    agent = AgentOrchestrator()
+    result = agent.understand_request(
+        "Calculate a loan with principal 10000, rate 0.0.5%, 24 months."
+    )
+    assert isinstance(result, AgentResponse)
+    assert result.success is False
+    assert "valid numeric values" in result.message
+
+
+def test_nan_principal_produces_valid_numeric_values_message():
+    """A malformed thousands-separator in principal → 'valid numeric values', not 'missing'."""
+    agent = AgentOrchestrator()
+    result = agent.understand_request(
+        "Calculate a loan with principal 10,00,0, rate 5%, 24 months."
+    )
+    assert isinstance(result, AgentResponse)
+    assert result.success is False
+    assert "valid numeric values" in result.message
+    assert "missing" not in result.message.lower()

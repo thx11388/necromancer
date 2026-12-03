@@ -92,6 +92,26 @@ def test_generation_rejects_invalid_tool_name(
     assert "Invalid tool name" in response.json()["detail"]
 
 
+@pytest.mark.parametrize(
+    "bad_name",
+    ["1abc", "abc-def", "ABC", "abc def", "", "abc!", "_abc"],
+)
+def test_api_rejects_invalid_tool_names(
+    upload_dir,
+    uploaded_loan,
+    bad_name,
+):
+    response = client.post(
+        f"/api/generation/{uploaded_loan['upload_id']}",
+        json={
+            "tool_name": bad_name,
+            "description": "desc",
+        },
+    )
+
+    assert response.status_code == 400
+
+
 def test_generation_rejects_empty_description(
     upload_dir,
     uploaded_loan,
@@ -147,3 +167,15 @@ def test_generation_requires_request_fields(uploaded_loan):
     )
 
     assert response.status_code == 422
+
+
+@pytest.mark.parametrize("bad_id", [
+    "../../../etc/passwd",
+    "..%2F..%2Fetc%2Fpasswd",
+])
+def test_generation_rejects_path_traversal_upload_id(bad_id):
+    response = client.post(
+        f"/api/generation/{bad_id}",
+        json={"tool_name": "calculate_loan_payment", "description": "desc"},
+    )
+    assert response.status_code in (400, 404, 422)

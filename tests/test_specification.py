@@ -104,6 +104,19 @@ def test_rejects_invalid_tool_name(loan_interface):
         )
 
 
+@pytest.mark.parametrize(
+    "bad_name",
+    ["1abc", "abc-def", "ABC", "abc def", "", "abc!", "_abc"],
+)
+def test_rejects_invalid_tool_names(loan_interface, bad_name):
+    with pytest.raises(ToolSpecificationError):
+        build_tool_specification(
+            loan_interface,
+            bad_name,
+            "Invalid tool name.",
+        )
+
+
 def test_rejects_interface_without_inputs(loan_interface):
     loan_interface["data_flow"] = [
         {"kind": "DISPLAY", "reads": ["WS-MONTHLY-PAYMENT"]}
