@@ -1010,3 +1010,292 @@ footer span {
     white-space: pre-wrap;
     overflow-wrap: anywhere;
 }
+
+/* ==========================================================
+   NECROMANCER — UI POLISH
+   Visual refinements only. Existing behavior is preserved.
+   ========================================================== */
+
+:root {
+    --background: #090e1b;
+    --sidebar: #0c1425;
+    --surface: #111c30;
+    --surface-hover: #192741;
+    --border: #293954;
+    --text: #edf2ff;
+    --muted: #9aa9c2;
+    --accent: #9b87ff;
+    --green: #4adea0;
+    --red: #fb7185;
+
+    /* Shared aliases used by analysis and form components */
+    --border-color: var(--border);
+    --text-primary: var(--text);
+    --text-muted: var(--muted);
+    --surface-secondary: #0d1729;
+}
+
+body {
+    background:
+        radial-gradient(ellipse at 75% 0%, rgba(105, 78, 190, 0.10), transparent 36%),
+        var(--background);
+    color: var(--text);
+    line-height: 1.5;
+}
+
+.sidebar {
+    background: linear-gradient(180deg, #101a30 0%, #0b1221 100%);
+    border-right-color: rgba(139, 158, 194, 0.14);
+}
+
+.brand {
+    letter-spacing: 1.8px;
+}
+
+.brand-icon,
+.avatar {
+    background: linear-gradient(135deg, #8764f5, #5269dc);
+    box-shadow: 0 5px 18px rgba(111, 87, 220, 0.25);
+}
+
+.nav-link {
+    transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.nav-link:hover {
+    transform: translateX(2px);
+}
+
+.nav-link.active {
+    background: linear-gradient(90deg, rgba(155, 135, 255, 0.17), rgba(155, 135, 255, 0.04));
+    box-shadow: inset 3px 0 var(--accent);
+}
+
+.main-content {
+    max-width: 1500px;
+}
+
+h1 {
+    letter-spacing: -0.7px;
+}
+
+.welcome {
+    position: relative;
+    min-height: 175px;
+    border-color: rgba(155, 135, 255, 0.35);
+    background:
+        radial-gradient(circle at 85% 50%, rgba(130, 102, 235, 0.19), transparent 30%),
+        linear-gradient(115deg, #201b42 0%, #141d35 65%, #111b30 100%);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.14);
+}
+
+.welcome h2 {
+    letter-spacing: -0.6px;
+}
+
+.welcome-symbol {
+    text-shadow: 0 0 45px rgba(167, 139, 250, 0.35);
+}
+
+.metric-card,
+.panel {
+    border-color: rgba(139, 158, 194, 0.17);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.metric-card {
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.metric-card::before {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, #8b70ef, #4f83e8);
+    content: "";
+    opacity: 0.85;
+}
+
+.metric-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(155, 135, 255, 0.4);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+}
+
+.metric-value {
+    letter-spacing: -1px;
+}
+
+.panel {
+    transition: border-color 0.2s ease;
+}
+
+.panel:hover {
+    border-color: rgba(139, 158, 194, 0.26);
+}
+
+.panel h2,
+.analysis-section h3 {
+    letter-spacing: -0.25px;
+}
+
+.program-card {
+    transition: background 0.2s ease;
+}
+
+.program-card:hover {
+    background: rgba(255, 255, 255, 0.018);
+}
+
+.program-icon,
+.upload-icon {
+    background: linear-gradient(145deg, #29234d, #1c2943);
+    border: 1px solid rgba(155, 135, 255, 0.15);
+}
+
+.count-pill,
+.environment,
+.feature-label {
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.upload-dropzone {
+    border-color: #394b6b;
+    background: linear-gradient(145deg, #0d1729, #101c31);
+    transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+.upload-dropzone:hover,
+.upload-dropzone.dragover {
+    border-color: var(--accent);
+    background: #182440;
+}
+
+.upload-dropzone:hover {
+    transform: translateY(-1px);
+}
+
+button {
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.upload-actions button,
+.analyze-button {
+    background: linear-gradient(135deg, #7959df, #586cdb);
+    border: 1px solid rgba(183, 166, 255, 0.3);
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(91, 77, 190, 0.17);
+}
+
+.upload-actions button:hover:not(:disabled),
+.analyze-button:hover:not(:disabled) {
+    background: linear-gradient(135deg, #896bed, #687ce9);
+    transform: translateY(-1px);
+}
+
+.analyze-button:disabled {
+    background: transparent;
+    box-shadow: none;
+}
+
+.refresh-button {
+    transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.refresh-button:hover {
+    border-color: var(--accent);
+}
+
+.upload-status,
+.program-status.ready {
+    background: rgba(74, 222, 160, 0.10);
+    border: 1px solid rgba(74, 222, 160, 0.18);
+}
+
+.program-status.missing {
+    background: rgba(251, 113, 133, 0.10);
+    border: 1px solid rgba(251, 113, 133, 0.18);
+}
+
+.analysis-metric,
+.control-flow-node {
+    border-color: var(--border);
+    background: var(--surface-secondary);
+}
+
+.analysis-table-wrapper {
+    border-color: var(--border);
+}
+
+.analysis-table th {
+    background: #17243b;
+}
+
+.analysis-table tbody tr:nth-child(even) {
+    background: rgba(255, 255, 255, 0.012);
+}
+
+.form-group input,
+.form-group textarea {
+    border-color: #344663;
+    background: #0c1628;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(155, 135, 255, 0.13);
+}
+
+.generation-output,
+.agent-conversation,
+.agent-result pre {
+    border-color: #2d405f;
+    background: #0a1322;
+}
+
+.agent-message.user {
+    background: rgba(123, 103, 226, 0.2);
+    border: 1px solid rgba(155, 135, 255, 0.16);
+}
+
+.agent-message.assistant {
+    background: #19273c;
+    border: 1px solid rgba(139, 158, 194, 0.12);
+}
+
+.upload-safety-note,
+.generation-safety {
+    border-radius: 0 7px 7px 0;
+}
+
+footer {
+    border-top: 1px solid rgba(139, 158, 194, 0.12);
+    margin-top: 12px;
+}
+
+/* Accessible keyboard focus */
+a:focus-visible,
+button:focus-visible,
+.upload-dropzone:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
