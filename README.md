@@ -2,47 +2,95 @@
 
 **A safe COBOL-to-MCP bridge for legacy business systems.**
 
-Necromancer analyzes legacy COBOL programs, extracts their business
-logic interfaces, and exposes configured operations as tools through
-the Model Context Protocol (MCP).
+Necromancer makes existing COBOL business logic accessible to modern AI applications through the **Model Context Protocol (MCP)**, without requiring organizations to rewrite their legacy programs.
 
-The objective is to make existing COBOL business logic accessible to
-AI agents without requiring the underlying legacy programs to be
-rewritten.
+It analyzes supported COBOL source code, extracts business interfaces, generates MCP tool specifications, and exposes trusted, preconfigured COBOL executables through a controlled MCP server.
 
-## Project objectives
+## The Problem
 
-- Parse supported COBOL source files and copybooks.
-- Analyze program structure, symbols, dependencies, and data flow.
-- Generate structured tool interface specifications.
-- Execute configured COBOL programs through a controlled runtime.
-- Expose business operations as MCP tools.
-- Keep generated operations isolated from real business data files.
+Many banks, insurance companies, and other organizations still depend on decades-old COBOL applications to run critical business operations.
+
+These systems contain valuable business logic, but integrating them with modern AI applications and agent-based workflows can be difficult.
+
+Rewriting these systems is expensive, risky, and often unnecessary.
+
+**Necromancer explores another approach: make existing business logic accessible through standardized MCP tools.**
+
+## The Solution
+
+Necromancer provides a pipeline that connects legacy COBOL programs to modern AI applications:
+
+1. **Analyze** COBOL source files and copybooks to extract program structure, symbols, dependencies, control flow, and data flow.
+2. **Generate** structured MCP tool specifications from the analyzed business interfaces.
+3. **Expose** trusted, preconfigured COBOL executables through an MCP server.
+4. **Invoke** supported business operations through a deterministic natural-language agent integrated into the dashboard.
+
+The goal is to bridge legacy business logic and modern AI tooling while maintaining explicit execution boundaries.
+
+## Key Features
+
+- **COBOL parsing:** Lexer and parsers for supported COBOL constructs and copybooks.
+- **Static analysis:** Symbol extraction, semantic analysis, control-flow representation, data-flow analysis, and dependency tracking.
+- **MCP tool generation:** Generate structured tool specifications from analyzed program interfaces.
+- **Controlled runtime:** Validate inputs, invoke configured executables, and extract structured outputs.
+- **MCP server:** Expose trusted business operations through the Model Context Protocol.
+- **Dashboard:** Upload COBOL source files, inspect analysis results, generate tool specifications, and interact with supported operations.
+- **Natural-language interface:** A deterministic agent that identifies supported requests and invokes the corresponding MCP tools.
+- **Security boundaries:** Separate static analysis, specification generation, and execution.
 
 ## Architecture
 
 The project is organized into the following components:
 
-- `parser/` — COBOL lexer, program parser, and copybook parser.
-- `analyzer/` — Symbol tables, semantic analysis, control flow,
-  data flow, dependencies, and serialization.
-- `generator/` — MCP tool specification generation.
-- `runtime/` — Input validation, execution, invocation, and output
-  extraction.
-- `server/` — MCP server configuration and tool registration.
-- `examples/` — Demonstration COBOL programs and copybooks.
-- `build/` — Generated interface specifications.
-- `tests/` — Automated test suite.
+| Component | Responsibility |
+|---|---|
+| `parser/` | COBOL lexer, program parser, and copybook parser |
+| `analyzer/` | Symbol tables, semantic analysis, control flow, data flow, dependencies, and serialization |
+| `generator/` | MCP tool specification generation |
+| `runtime/` | Input validation, execution, invocation, and output extraction |
+| `server/` | MCP server configuration and tool registration |
+| `agent/` | Deterministic intent extraction and MCP tool orchestration |
+| `dashboard/` | FastAPI application, HTML templates, CSS, and JavaScript |
+| `examples/` | Demonstration COBOL programs and copybooks |
+| `build/` | Generated interface specifications |
+| `tests/` | Automated unit, integration, security, and regression tests |
 
-## Demonstration programs
+### Processing Workflow
 
-### Loan calculator
+```text
+        COBOL Source + Copybooks
+                  |
+                  v
+          Static Analysis
+                  |
+                  v
+       Extracted Business Interface
+                  |
+                  v
+        MCP Tool Specification
+                  |
+                  v
+       Trusted Runtime Configuration
+                  |
+                  v
+             MCP Server
+                  |
+                  v
+          Deterministic Agent
+                  |
+                  v
+       Structured Business Results
+```
 
-Source: `examples/loan_system/loan_calculator.cbl`
+## Demonstration Programs
 
-Copybook: `examples/loan_system/copybooks/LOAN-RECORD.cpy`
+Necromancer includes two COBOL examples demonstrating how existing business logic can be exposed through MCP.
 
-Exposed MCP tool: `calculate_loan_payment`
+### 1. Loan Calculator
+
+- Source: `examples/loan_system/loan_calculator.cbl`
+- Copybook: `examples/loan_system/copybooks/LOAN-RECORD.cpy`
+- MCP tool: `calculate_loan_payment`
 
 Inputs:
 - `principal`
@@ -52,11 +100,12 @@ Inputs:
 Output:
 - `monthly_payment`
 
-### Simple interest calculator
+**Example:** A loan of 10,000 at an annual interest rate of 5% over 24 months produces a monthly payment of **438.71**.
 
-Source: `examples/interest_system/simple_interest.cbl`
+### 2. Simple Interest Calculator
 
-Exposed MCP tool: `calculate_simple_interest`
+- Source: `examples/interest_system/simple_interest.cbl`
+- MCP tool: `calculate_simple_interest`
 
 Inputs:
 - `principal`
@@ -67,6 +116,40 @@ Outputs:
 - `interest`
 - `total_amount`
 
+**Example:** A principal of 10,000 at 5% annual interest over 2 years produces:
+- Interest: **1,000.00**
+- Total amount: **11,000.00**
+
+## Dashboard
+
+The web dashboard provides a visual interface for the complete workflow:
+
+- Upload COBOL source files and copybooks.
+- Inspect static analysis results.
+- Generate and inspect MCP tool specifications.
+- Submit supported natural-language requests to the integrated agent.
+- View structured results returned by configured MCP tools.
+
+Uploaded source files are analyzed statically and are not automatically compiled or executed.
+
+## Security Design
+
+Security is a core design objective.
+
+Necromancer separates source analysis, tool specification generation, and runtime execution.
+
+Key safeguards include:
+
+- Uploaded COBOL files are statically analyzed and are never automatically compiled or executed.
+- Generated MCP specifications are inspectable artifacts and are not automatically registered or executed.
+- Only trusted, preconfigured executables are exposed through the MCP server.
+- Runtime inputs are validated against generated schemas and COBOL numeric constraints.
+- Upload handling includes file validation, size restrictions, path checks, and symlink protections.
+- Executable paths are constrained to the project boundary.
+- Regression tests cover important security boundaries and invalid inputs.
+
+**Security scope:** Necromancer is a research and demonstration prototype, not a production-ready legacy integration platform. Production deployments would require additional authentication, authorization, resource limits, monitoring, and deployment-level process isolation.
+
 ## Requirements
 
 - Python 3.12 or later
@@ -76,7 +159,7 @@ Outputs:
 
 ## Installation
 
-Clone the repository and enter its directory:
+Clone the repository:
 
 ```bash
 git clone https://github.com/thx11388/necromancer.git
@@ -96,7 +179,9 @@ Install the project and development dependencies:
 pip install -e ".[dev]"
 ```
 
-## Compile the COBOL examples
+Make sure GnuCOBOL is installed and available through the `cobc` command.
+
+## Compile the COBOL Examples
 
 Compile the loan calculator:
 
@@ -115,7 +200,9 @@ cobc -x \
     examples/interest_system/simple_interest.cbl
 ```
 
-## Run the dashboard
+These commands compile the trusted demonstration programs. They are separate from the dashboard upload and static analysis workflow.
+
+## Run the Dashboard
 
 Start the development server:
 
@@ -123,26 +210,25 @@ Start the development server:
 uvicorn dashboard.app:app --reload --host 127.0.0.1 --port 8000
 ```
 
-Open `http://127.0.0.1:8000/` in your browser.
+Open:
 
-The dashboard supports source uploads, static analysis, tool specification generation, and natural-language requests through the trusted MCP tools. Uploaded source files are never compiled or executed automatically.
+```text
+http://127.0.0.1:8000/
+```
 
-## Run the MCP server
+## Run the MCP Server
 
-Start the server with:
+Start the MCP server:
 
 ```bash
 python -m server.mcp_server
 ```
 
-The server uses the MCP standard input/output transport.
-It normally remains running while waiting for an MCP client.
-Connect to it through an MCP-compatible client to discover and
-invoke the registered tools.
+The server uses the MCP standard input/output transport and exposes the configured tools to compatible MCP clients.
 
-Press Ctrl+C to stop the server when running it interactively.
+The server relies on trusted executable paths defined in the project configuration.
 
-## Run the tests
+## Run the Tests
 
 Run the complete test suite:
 
@@ -150,71 +236,78 @@ Run the complete test suite:
 pytest -q
 ```
 
-The current development baseline is **195 passing tests**.
+Latest verified result:
 
-## Current implementation scope
+**230 tests passed.**
 
-Necromancer currently supports a defined subset of COBOL constructs.
-It is not intended to be a complete COBOL compiler or parser.
-
-The dashboard supports source upload, static analysis, and MCP tool
-specification generation. These stages are separate:
-
-- Analysis: uploaded COBOL source and copybooks are inspected statically.
-  Uploaded programs are not compiled or executed.
-- Generation: the generator produces inspectable MCP tool specifications.
-  They are not automatically registered or executed.
-- Runtime: the MCP server exposes only trusted, preconfigured COBOL
-  executables. When a configured tool is invoked, the runtime validates
-  its inputs, calls the existing executable, and parses its output into
-  structured results.
-
-The dashboard agent uses deterministic intent extraction to select and
-invoke these configured MCP tools; it does not use an autonomous
-LLM-based reasoning loop.
-
-## Security considerations
-
-Security is a core design objective.
-
-Uploaded COBOL source files are statically analyzed and are never
-compiled or executed automatically. Generated specifications are not
-registered automatically. Runtime inputs are validated against the
-generated schemas and COBOL numeric constraints. Upload handling includes
-file validation and symlink checks. Only trusted, preconfigured
-executables are exposed through the MCP server.
-
-This remains a research and demonstration prototype. Production use
-requires additional controls, including authentication, authorization,
-resource limits, and deployment-level process isolation.
-
-
-## Development status
-
-- Week 0 — Environment and tooling setup: completed.
-- Week 1 — Scope, specification, and COBOL examples: completed.
-- Week 2 — Parsing and analysis engine: completed.
-- Week 3 — MCP generation and runtime integration: core functionality
-  implemented and validated.
-- Week 4 — Dashboard and AI-agent integration: completed.
-- Week 5 — Security hardening and regression testing: completed; submission preparation: in progress.
-
-## Golden-value regression tests
-
-Run the dedicated tests:
+Run the dedicated golden-value regression tests:
 
 ```bash
 pytest -v tests/test_equivalence.py
 ```
 
-The six cases invoke the trusted COBOL example executables through the runtime and compare structured outputs against independently calculated expected values.
+Latest verified result:
 
-Coverage:
+**6 golden-value tests passed.**
+
+### Golden-Value Regression Coverage
+
+The six scenarios invoke the trusted COBOL demonstration executables through the runtime and compare their structured outputs against independently calculated expected values.
+
+Coverage includes:
+
 - Loan calculator: standard repayment, zero interest, and short-term loan.
 - Simple interest: standard rate, zero rate, and fractional rate.
 
-Latest verified results:
-- Golden-value tests: **6 passed**.
-- Complete test suite: **195 passed**.
+These tests validate the listed scenarios. They are not a formal equivalence proof for arbitrary COBOL programs.
 
-These tests validate the listed scenarios; they are not a formal equivalence proof for arbitrary COBOL programs.
+## Current Implementation Scope
+
+Necromancer supports a defined subset of COBOL constructs. It is not intended to be a complete COBOL compiler or a universal parser for every legacy COBOL application.
+
+The workflow has three distinct stages:
+
+**1. Static Analysis**
+
+Uploaded COBOL source files and copybooks are inspected to extract supported program structures and business interfaces. Uploaded programs are not compiled or executed.
+
+**2. Tool Specification Generation**
+
+The generator produces structured MCP tool specifications for inspection. Generated specifications are not automatically registered or executed.
+
+**3. Controlled Runtime Execution**
+
+The MCP server exposes only trusted, preconfigured COBOL executables. When an available tool is invoked, the runtime validates its inputs, calls the existing executable, and parses its output into structured results.
+
+The integrated dashboard agent uses deterministic intent extraction to select and invoke supported MCP tools. It does not currently implement an autonomous LLM-based reasoning loop.
+
+## Project Status
+
+The core prototype is implemented, integrated, and validated through automated tests.
+
+Current capabilities include:
+- COBOL parsing and static analysis.
+- MCP tool specification generation.
+- Controlled execution of trusted COBOL examples.
+- MCP server integration.
+- Dashboard and deterministic agent integration.
+- Security hardening and regression testing.
+
+Further work is needed before production deployment, particularly around broader COBOL language coverage, deployment isolation, and enterprise access controls.
+
+## Built With
+
+- Python
+- GnuCOBOL
+- FastAPI
+- Model Context Protocol (MCP)
+- HTML, CSS, and JavaScript
+- Pytest
+
+## Acknowledgments
+
+Developed during the **Kiroween Hackathon**, using **Amazon Kiro** as a development environment to support specification, architecture, implementation, testing, and security-focused development.
+
+---
+
+**Necromancer — Bringing legacy business logic into the MCP ecosystem.**
